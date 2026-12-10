@@ -44,8 +44,8 @@
                   <th colspan="5" class="text-center">Tahsin</th>
                 </tr>
                 <tr class="text-center">
-                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Jilid/Surah"><b>Jilid/Surah</b></a></td>
-                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Halaman/Ayat"><b>Halaman/Ayat</b></a></td>
+                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Jilid/Surah"><b>Jilid</b></a></td>
+                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Halaman/Ayat"><b>Halaman/Surah</b></a></td>
                   <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Nilai"><b>Nilai</b></a></td>
                   <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Kekurangan"><b>Kekurangan</b></a></td>
                   <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Kelebihan"><b>Kelebihan</b></a></td>
@@ -61,21 +61,23 @@
                   <td class="text-center">{{$anggota_kelas->anggota_kelas->siswa->kelas->nama_kelas}}</td>
                   <td>
                     <input type="hidden" name="anggota_kelas_id[{{$i}}]" value="{{$anggota_kelas->anggota_kelas_id}}">
-                    <select id="category{{$i}}" data-category="{{$i}}" class="form-control select2" name="tahsin_jilid[{{$i}}]" style="width: 100%;" required>
-                      <option value="" disable="true" selected="true" disabled>-- Jilid / Surah --</option>
-                      <option value="Jilid 1">Jilid 1</option>
-                      <option value="Jilid 2">Jilid 2</option>
-                      <option value="Jilid 3">Jilid 3</option>
-                      <option value="Jilid 4">Jilid 4</option>
-                      <option value="Tallaqi Juz 1-5">Tallaqi Juz 1-5</option>
-                      <option value="Tallaqi Juz 30">Tallaqi Juz 30</option>
-                      <option value="Ghorib 1">Ghorib 1</option>
-                      <option value="Ghorib 2">Ghorib 2</option>
-                      <option value="Tajwid 1">Tajwid 1</option>
-                      <option value="Tajwid 2">Tajwid 2</option>
-                      <option value="Al-Qur'an">Al-Qur'an</option>
-                    </select>
+                      <select id="category{{$i}}" data-category="{{$i}}" class="form-control select2 category-jilid"
+                              name="tahsin_jilid[{{$i}}]" style="width: 100%;" required>
+                          <option value="" disable="true" selected disabled>-- Jilid --</option>
+                          <option value="Jilid 1">Jilid 1</option>
+                          <option value="Jilid 2">Jilid 2</option>
+                          <option value="Jilid 3">Jilid 3</option>
+                          <option value="Jilid 4">Jilid 4</option>
+                          <option value="Talaqqi Juz 1-5">Talaqqi Juz 1-5</option>
+                          <option value="Talaqqi Juz 30">Talaqqi Juz 30</option>
+                          <option value="Ghorib 1">Ghorib 1</option>
+                          <option value="Ghorib 2">Ghorib 2</option>
+                          <option value="Tajwid 1">Tajwid 1</option>
+                          <option value="Tajwid 2">Tajwid 2</option>
+                          <option value="Tilawah">Tilawah</option>
+                      </select>
                   </td>
+
                   <td>
                     <input type="text" class="form-control" name="tahsin_halaman[{{$i}}]" min="0" max="100" required>
                   </td>
@@ -83,20 +85,23 @@
                     <input type="number" class="form-control" name="tahsin_nilai[{{$i}}]" min="0" max="100" required oninvalid="this.setCustomValidity('Nilai harus berisi antara 0 s/d 100')" oninput="setCustomValidity('')">
                   </td>
                   <td>
-                    <select class="form-control select2" multiple="multiple" name="tahsin_kekurangan[{{$i}}][]" style="width: 100%;" required>
-                      <option value="" disable="true" disabled>-- Perbaikan --</option>
-                      @foreach($komentar as $data)
-                      <option value="{{$data->komentar}}">{{$data->jenis}} - {{$data->komentar}}</option>
-                      @endforeach
-                    </select>
+                      <select class="form-control select2 tahsin-kekurangan"
+                              name="tahsin_kekurangan[{{$i}}][]" multiple="multiple" style="width: 100%;" required>
+                          <option disabled>-- Perbaikan --</option>
+                          @foreach($komentar as $data)
+                          <option value="{{$data->komentar}}"> {{$data->komentar}}</option>
+                          @endforeach
+                      </select>
                   </td>
+
                   <td>
-                    <select class="form-control select2" multiple="multiple" name="tahsin_kelebihan[{{$i}}][]" style="width: 100%;" required>
-                      <option value="" disable="true" disabled>-- Sudah Bagus --</option>
-                      @foreach($komentar as $data)
-                      <option value="{{$data->komentar}}">{{$data->jenis}} - {{$data->komentar}}</option>
-                      @endforeach
-                    </select>
+                      <select class="form-control select2 tahsin-kelebihan"
+                              name="tahsin_kelebihan[{{$i}}][]" multiple="multiple" style="width: 100%;" required>
+                          <option disabled>-- Sudah Bagus --</option>
+                          @foreach($komentar as $data)
+                            <option value="{{$data->komentar}}"> {{$data->komentar}}</option>
+                          @endforeach
+                      </select>
                   </td>
                 </tr>
                 @endforeach
@@ -144,4 +149,5 @@
     })
   })();
 </script>
+
 @stop

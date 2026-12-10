@@ -96,9 +96,9 @@
 .invoice-box table tr.nilai td.center {
   text-align: center;
 }
-.invoice-box table tr.nilai td.description {
+.invoice-box table tr.nilai td.description.justify i,
+.invoice-box table tr.nilai td.description.justify em {
   text-align: justify;
-  font-size: 12px;
 }
 /* .invoice-box table tr.nilai td.value {
   border-left: 0;

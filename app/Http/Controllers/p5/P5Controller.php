@@ -104,15 +104,30 @@ class P5Controller extends Controller
         $decrypted = Crypt::decrypt($id);
         $sekolah = Sekolah::first();
         $guru = Guru::where('user_id', Auth::user()->id)->first();
-        $kelas = Kelas::where('tapel_id', $tapel->id)->where('guru_id', $guru->id)->orWhere('pendamping_id', $guru->id)->first();
+        $kelas = Kelas::where('tapel_id', $tapel->id)->where('guru_id', $guru->id)->first();
         $anggota_kelas = AnggotaKelas::findorfail($decrypted);
         $p5=P5::where('kelas_id', $kelas->id)->get();
         $nilai=NilaiP5::where('anggota_kelas_id', $decrypted)->get();
         $catatan=CatatanP5::where('anggota_kelas_id', $decrypted)->get();
-        $kelengkapan_raport = PDF::loadview('walikelas.raport.p5', 
+        if($kelas->tingkatan_kelas == 4){
+            $kelengkapan_raport = PDF::loadview('walikelas.raport.p5-kls4', 
         compact('title','sekolah','anggota_kelas','nilai','catatan','p5','guru','sekolah'))->setPaper('A4','potrait');
+        }elseif($kelas->tingkatan_kelas == 2){
+            $kelengkapan_raport = PDF::loadview('walikelas.raport.p5-kls2', 
+        compact('title','sekolah','anggota_kelas','nilai','catatan','p5','guru','sekolah'))->setPaper('A4','potrait');
+        }elseif($kelas->tingkatan_kelas == 1){
+            $kelengkapan_raport = PDF::loadview('walikelas.raport.p5-kls1', 
+        compact('title','sekolah','anggota_kelas','nilai','catatan','p5','guru','sekolah'))->setPaper('A4','potrait');
+        }elseif($kelas->tingkatan_kelas == 6){
+            $kelengkapan_raport = PDF::loadview('walikelas.raport.p5-kls6', 
+        compact('title','sekolah','anggota_kelas','nilai','catatan','p5','guru','sekolah'))->setPaper('A4','potrait');
+        }else{
+           $kelengkapan_raport = PDF::loadview('walikelas.raport.p5', 
+        compact('title','sekolah','anggota_kelas','nilai','catatan','p5','guru','sekolah'))->setPaper('A4','potrait'); 
+        }
+        
     
-        return $kelengkapan_raport->stream('RAPORT ' . $anggota_kelas->kelas->nama_kelas . '_' . $anggota_kelas->siswa->nama_lengkap . '.pdf');
+        return $kelengkapan_raport->download('P5 ' . $anggota_kelas->kelas->nama_kelas . '_' . $anggota_kelas->siswa->nama_lengkap . '.pdf');
     }
 
     /**

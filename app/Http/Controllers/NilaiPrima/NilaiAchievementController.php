@@ -42,14 +42,14 @@ class NilaiAchievementController extends Controller
                 if ($count_kd_nilai == 0) {
                     $data_rencana_penilaian = RencanaAchievement::where('kelas_id', $kelas->id)->orderBy('butir_sikap_id', 'ASC')->get();
                     $count_kd = count($data_rencana_penilaian);
-                    $title = 'Input Nilai Achievement';
+                    $title = 'Input Nilai Adaptif';
                     return view('walikelas.prima.penilaian-achievement.create', compact('title', 'data_anggota_kelas', 'data_rencana_penilaian', 'count_kd'));
                 } else {
                     foreach ($data_anggota_kelas as $anggota_kelas) {
                         $data_nilai = NilaiAchievement::whereIn('rencana_achievement_id', $id_data_rencana_penilaian)->where('anggota_kelas_id', $anggota_kelas->id)->get();
                         $anggota_kelas->data_nilai = $data_nilai;
                     }
-                    $title = 'Edit Nilai Achievement';
+                    $title = 'Edit Nilai Adaptif';
                     return view('walikelas.prima.penilaian-achievement.edit', compact('title', 'data_anggota_kelas', 'count_kd_nilai', 'data_kd_nilai','kelas'));
                 }
             }
@@ -94,7 +94,7 @@ class NilaiAchievementController extends Controller
                     $store_data_penilaian = $data_penilaian_siswa;
                 }
                 NilaiAchievement::insert($store_data_penilaian);
-                return redirect()->back()->with('success', 'Data Nilai Achievement berhasil disimpan.');
+                return redirect()->back()->with('success', 'Data Nilai Adaptif berhasil disimpan.');
             }
         }else{
             return response()->view('errors.403', [abort(403), 403]);
@@ -143,7 +143,7 @@ class NilaiAchievementController extends Controller
                     $nilai->update($data_nilai);
                 }
             }
-            return redirect()->back()->with('success', 'Data Nilai Achievement berhasil edit.');
+            return redirect()->back()->with('success', 'Data Nilai Adaptif berhasil edit.');
         }else{
             return response()->view('errors.403', [abort(403), 403]);
         }

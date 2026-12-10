@@ -48,23 +48,23 @@
                       <th rowspan="2" class="text-center" style="vertical-align: middle;">No</th>
                       <th rowspan="2" class="text-center" style="vertical-align: middle;">Nama Siswa</th>
                       <th rowspan="2" class="text-center" style="vertical-align: middle;">Jumlah Nilai</th>
-                      <th rowspan="2" class="text-center" style="vertical-align: middle;">KI1</th>
-                      <th rowspan="2" class="text-center" style="vertical-align: middle;">KI2</th>
-                      <th colspan="{{$mapel_k3->count()}}" class="text-center">KI3</th>
+                      {{-- <th rowspan="2" class="text-center" style="vertical-align: middle;">KI1</th>
+                      <th rowspan="2" class="text-center" style="vertical-align: middle;">KI2</th> --}}
+                      {{-- <th colspan="{{$mapel_k3->count()}}" class="text-center">KI3</th>
                       <th colspan="{{$mapel_k3->count()}}" class="text-center">KI4</th>
-                      <th colspan="{{$mapel_kokulikuler->count()}}" class="text-center">Kokulikuler</th>
+                      <th colspan="{{$mapel_kokulikuler->count()}}" class="text-center">Kokulikuler</th> --}}
                       <th colspan="{{$mapel_mulok->count()}}" class="text-center">Mulok</th>
                       <th colspan="4" class="text-center">Pel.Sholat</th>
                       <th colspan="3" class="text-center">Hafalan</th>
                       <th rowspan="2" class="text-center" style="vertical-align: middle;">Tahsin</th>
                       <th rowspan="2" class="text-center" style="vertical-align: middle;">Tahfidz</th>
-                      <th colspan="2" class="text-center">Ekstrakulikuler</th>
+                      {{-- <th colspan="2" class="text-center">Ekstrakulikuler</th> --}}
                       <th colspan="5" class="text-center">Nilai Prima</th>
                       <th colspan="3" class="text-center">Presensi</th>
                       <th colspan="2" class="text-center">Catatan</th>
                     </tr>
                     <tr>
-                      @foreach($mapel_k3 as $mapel)
+                      {{-- @foreach($mapel_k3 as $mapel)
                       <th class="text-center">{{$mapel->mapel->ringkasan_mapel}}</th>
                       @endforeach
                       @foreach($mapel_k3 as $mapel)
@@ -72,7 +72,7 @@
                       @endforeach
                       @foreach($mapel_kokulikuler as $mapel)
                       <th class="text-center">{{$mapel->mapel->ringkasan_mapel}}</th>
-                      @endforeach
+                      @endforeach --}}
                       @foreach($mapel_mulok as $mapel)
                       <th class="text-center">{{$mapel->mapel->ringkasan_mapel}}</th>
                       @endforeach
@@ -83,8 +83,8 @@
                       <th class="text-center">Hadis</th>
                       <th class="text-center">Doa</th>
                       <th class="text-center">Hikmah</th>
-                      <th class="text-center">Pramuka</th>
-                      <th class="text-center">Pilihan</th>
+                      {{-- <th class="text-center">Pramuka</th>
+                      <th class="text-center">Pilihan</th> --}}
                       <th class="text-center">P</th>
                       <th class="text-center">R</th>
                       <th class="text-center">I</th>
@@ -105,7 +105,7 @@
                       <td class="text-center">{{$no}}</td>
                       <td>{{$anggota_kelas->siswa->nama_lengkap}}</td>
                       <td>{{$anggota_kelas->jumlah_nilai}}</td>
-                      <td>
+                      {{-- <td>
                         @if($anggota_kelas->data_nilai_ki_1 >= 3.1)
                         SB
                         @elseif($anggota_kelas->data_nilai_ki_1 >= 2.1)
@@ -122,8 +122,8 @@
                         @else
                         C
                         @endif
-                      </td>
-                      @foreach($mapel_k3 as $mapel)
+                      </td> --}}
+                      {{-- @foreach($mapel_k3 as $mapel)
                         <td>
                         @foreach($anggota_kelas->data_nilai_ki_3->where('pembelajaran_id',$mapel->id) as $da)
                           @if($da->nilai_raport)
@@ -157,7 +157,7 @@
                           @endif
                         @endforeach
                         </td>
-                      @endforeach
+                      @endforeach --}}
                       
                       @foreach($mapel_mulok as $mapel)
                         <td>
@@ -205,7 +205,7 @@
                       <td> </td>
                       @endif
 
-                      @if($anggota_kelas->data_nilai_pramuka)
+                      {{-- @if($anggota_kelas->data_nilai_pramuka)
                       <td>
                         @if($anggota_kelas->data_nilai_pramuka->nilai == 4)
                         SB
@@ -231,7 +231,7 @@
                       </td>
                       @else
                       <td></td>
-                      @endif
+                      @endif --}}
 
                       <td>
                         @if($anggota_kelas->data_nilai_proactive >= 3.1)

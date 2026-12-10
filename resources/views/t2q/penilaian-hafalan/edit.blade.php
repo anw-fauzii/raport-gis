@@ -49,7 +49,7 @@
                 </tr>
                 <tr class="text-center">
                 <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Hafalan Hadits"><b>Hadits</b></a></td>
-                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Hafalan Do'a"><b>Do'a</b></a></td>
+                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Hafalan doa"><b>doa</b></a></td>
                   <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Hafalan Kata Hikmah"><b>Kata Hikmah</b></a></td>
                 </tr>
               </thead>

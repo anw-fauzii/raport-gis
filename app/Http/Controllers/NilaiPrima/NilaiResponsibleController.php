@@ -42,14 +42,14 @@ class NilaiResponsibleController extends Controller
                 if ($count_kd_nilai == 0) {
                     $data_rencana_penilaian = RencanaResponsible::where('kelas_id', $kelas->id)->orderBy('butir_sikap_id', 'ASC')->get();
                     $count_kd = count($data_rencana_penilaian);
-                    $title = 'Input Nilai responsible';
+                    $title = 'Input Nilai Reflektif';
                     return view('walikelas.prima.penilaian-responsible.create', compact('title', 'data_anggota_kelas', 'data_rencana_penilaian', 'count_kd'));
                 } else {
                     foreach ($data_anggota_kelas as $anggota_kelas) {
                         $data_nilai = NilaiResponsible::whereIn('rencana_responsible_id', $id_data_rencana_penilaian)->where('anggota_kelas_id', $anggota_kelas->id)->get();
                         $anggota_kelas->data_nilai = $data_nilai;
                     }
-                    $title = 'Edit Nilai responsible';
+                    $title = 'Edit Nilai Reflektif';
                     return view('walikelas.prima.penilaian-responsible.edit', compact('title', 'data_anggota_kelas', 'count_kd_nilai', 'data_kd_nilai','kelas'));
                 }
             }
@@ -94,7 +94,7 @@ class NilaiResponsibleController extends Controller
                     $store_data_penilaian = $data_penilaian_siswa;
                 }
                 NilaiResponsible::insert($store_data_penilaian);
-                return redirect()->back()->with('success', 'Data Nilai responsible berhasil disimpan.');
+                return redirect()->back()->with('success', 'Data Nilai Reflektif berhasil disimpan.');
             }
         }else{
             return response()->view('errors.403', [abort(403), 403]);
@@ -143,7 +143,7 @@ class NilaiResponsibleController extends Controller
                     $nilai->update($data_nilai);
                 }
             }
-            return redirect()->back()->with('success', 'Data Nilai responsible berhasil edit.');
+            return redirect()->back()->with('success', 'Data Nilai Reflektif berhasil edit.');
         }else{
             return response()->view('errors.403', [abort(403), 403]);
         }

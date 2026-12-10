@@ -27,13 +27,13 @@
         </tr>
         <tr style="line-height: 20px;">
           <td style="width: 23%;">Nomor Induk/NISN</td>
-          <td style="width: 52%;">: {{$anggota_kelas->siswa->nis}}/{{$anggota_kelas->siswa->nisn}} </td>
+          <td style="width: 50%;">: {{$anggota_kelas->siswa->nis}}/{{$anggota_kelas->siswa->nisn}} </td>
           <td style="width: 20%;">Semester</td>
-          <td style="width: 13%;">:
+          <td style="width: 15%;">:
             @if($anggota_kelas->kelas->tapel->semester == 1)
-            1 (Satu)
+            Ganjil
             @else
-            2 (Dua)
+            Genap
             @endif
           </td>
         </tr>
@@ -86,9 +86,9 @@
                     sangat baik dalam hal
                     @foreach($des_ki1->where('nilai',4) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -101,9 +101,9 @@
                   @endif
                     @foreach($des_ki1->where('nilai',3) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -116,21 +116,21 @@
                   @endif
                     @foreach($des_ki1->where('nilai', 2) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki1->where('nilai',1)->count() == 0)
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki1->where('nilai', 1) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -144,7 +144,7 @@
         <tr class="sikap">
           <td>2</td>
           <td>
-              Penilaian Sikap Sosial (KI-2)
+              Penilaian Sikap Sosial<br>(KI-2)
           </td>
           @if($des_ki2->count() != 0)
             @php
@@ -166,9 +166,9 @@
                     sangat baik dalam hal
                     @foreach($des_ki2->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -181,9 +181,9 @@
                   @endif
                     @foreach($des_ki2->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -196,21 +196,21 @@
                   @endif
                     @foreach($des_ki2->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki2->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki2->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -221,7 +221,7 @@
             <td style="text-align:center;"> - </td>
           @endif
         </tr>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>B. PENGETAHUAN KI-3</strong></td>
@@ -317,7 +317,7 @@
           </tr>
           @endforelse
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>C. KETERAMPILAN KI-4</strong></td>
@@ -407,8 +407,7 @@
           </tr>
           @endforelse
         </tbody>
-      </table>
-      <div class="page-break"></div>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>D. KOKURIKULER</strong></td>
@@ -498,7 +497,7 @@
           </tr>
           @endforelse
         </tbody>
-      </table>
+      </table><br/>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>E. MUATAN LOKAL KHAS PRIMA INSANI</strong></td>
@@ -588,8 +587,7 @@
             </tr>
           @endforelse
         </tbody>
-      </table>
-      <div class="page-break"></div>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>F. MUATAN LOKAL PAI KHAS PRIMA INSANI</strong></td>
@@ -598,7 +596,7 @@
           <td colspan="4"><strong>KKM : 75</strong></td>
         </tr>
         <tr>
-          <td colspan="4" style="height: 30px;"><strong>1. PELAJARAN SHOLAT</strong></td>
+          <td colspan="4" style="height: 30px;"><strong>1. PELAJARAN SALAT</strong></td>
         </tr>
         <thead>
           <tr class="heading">
@@ -613,7 +611,7 @@
           <tr class="sikap">
             <td>1</td>
             <td>
-              Praktek Wudhu
+              Praktek wudu
             </td>
             <td style="text-align:center;">{{$nilai_sholat->praktik_wudhu}}</td>
             <td class="description">
@@ -623,7 +621,7 @@
           <tr class="sikap">
             <td>2</td>
             <td>
-              Bacaan Sholat
+              Bacaan Salat
             </td>
             <td style="text-align:center;">{{$nilai_sholat->bacaan_sholat}}</td>
             <td class="description">
@@ -633,7 +631,7 @@
           <tr class="sikap">
             <td>3</td>
             <td>
-              Gerakan Sholat
+              Gerakan Salat
             </td>
             <td style="text-align:center;">{{$nilai_sholat->gerakan_sholat}}</td>
             <td class="description">
@@ -643,7 +641,7 @@
           <tr class="sikap">
             <td>4</td>
             <td>
-              Dzikir Bacaan Sholat
+              Zikir Bacaan Salat
             </td>
             <td style="text-align:center;">{{$nilai_sholat->dzikir}}</td>
             <td class="description">
@@ -659,7 +657,7 @@
           </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>2. HAFALAN</strong></td>
@@ -687,7 +685,7 @@
           <tr class="sikap">
             <td>2</td>
             <td>
-              Hafalan Do'a
+              Hafalan Doa
             </td>
             <td style="text-align:center;">{{$nilai_hafalan->doa}}</td>
             <td class="description">
@@ -713,10 +711,10 @@
           </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
-          <td colspan="4" style="height: 30px;"><strong>3. TAHSIN DAN TAHFIDZ AL-QUR'AN</strong></td>
+          <td colspan="4" style="height: 30px;"><strong>3. TAHSIN DAN TAHFIZ AL-QUR'AN</strong></td>
         </tr>
         <tr class="heading">
           <td style="width: 4%;">NO</td>
@@ -736,7 +734,7 @@
               <span>Ananda sudah menguasai sebagian besar kompetensi tahsin dengan baik, terutama {{$nilai_t2q->tahsin_kelebihan}}. Perlu peningkatan dalam {{$nilai_t2q->tahsin_kekurangan}}.</span>
               @elseif($nilai_t2q->tahfidz_nilai < 100)
               <span>Ananda sudah menguasai seluruh kompetensi tahsin dengan sangat baik, terutama {{$nilai_t2q->tahsin_kelebihan}}. Perlu peningkatan dalam {{$nilai_t2q->tahsin_kekurangan}}.</span>
-              @endif 
+              @endif
             </td>
           </tr>
         @else
@@ -749,7 +747,7 @@
         @endif
         <tr class="heading">
           <td style="width: 4%;">NO</td>
-          <td style="width: 26%;">TAHFIDZ AL-QUR'AN</td>
+          <td style="width: 26%;">TAHFIZ AL-QUR'AN</td>
           <td style="width: 10%;">CAPAIAN</td>
           <td style="width: 60%;">DESKRIPSI</td>
         </tr>
@@ -776,7 +774,7 @@
             <td>-</td>
           </tr>
         @endif
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td style="height: 30px;"><strong>G. CATATAN TAHSIN TAHFIDZ AL-QUR'AN</strong></td>
@@ -784,14 +782,13 @@
         <tr class="sikap">
           <td class="description">
             @if($catatan_t2q)
-            <span>{{$catatan_t2q->catatan}}</span>
+            <span>{{$catatan_t2q->catatan}}<br/><br/></span>
             @else
             -
             @endif
           </td>
         </tr>
-      </table>
-      <div class="page-break"></div>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>H. EKSTRAKURIKULER</strong></td>
@@ -854,7 +851,7 @@
           @endforeach
           </tr>
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>I. BUDAYA NILAI PRIMA</strong></td>
@@ -1303,7 +1300,7 @@
             </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td style="height: 30px;"><strong>J. CATATAN WALI KELAS</strong></td>
@@ -1311,14 +1308,13 @@
         <tr class="sikap">
           <td class="description">
             @if($catatan_umum)
-            <span>{{$catatan_umum->catatan}}</span>
+            <span>{{$catatan_umum->catatan}}<br/><br/></span>
             @else
             -
             @endif
           </td>
         </tr>
-      </table>
-      <div class="page-break"></div>
+      </table><div class="page-break"></div>
       <table cellspacing="0" width="100%">
         <tr>
           <td width="50%">
@@ -1366,7 +1362,7 @@
           <strong>Keputusan:</strong><br>
           <span style="margin-bottom: 50px;">Berdasarkan pencapaian kompetensi pada</span><br>
           <span style="margin-bottom: 50px;">semester 1 dan 2 Peserta didik</span><br>
-          <span style="margin-bottom: 50px;"><strong>Dinyatakan LULUS</strong></span>
+          <span style="margin-bottom: 50px;">dinyatakan <strong>LULUS</strong></span>
           </td>
         </tr>
       </table>
@@ -1380,7 +1376,7 @@
           </td>
           <td style="width: 10%;">
           <td style="width: 45%;">
-          {{$anggota_kelas->kelas->tapel->tgl_raport->tempat_penerbitan}}, {{$anggota_kelas->kelas->tapel->tgl_raport->tanggal_pembagian->isoFormat('D MMMM Y')}}<br>
+          Garut, 5 Juni 2024<br>
             Wali Kelas, <br><br><br><br><br>
             <span style="text-transform: capitalize;"><b><u>{{$guru->nama_lengkap}}, {{$guru->gelar}}</u></b></span><br>
             @if($guru->nuptk)

@@ -86,9 +86,9 @@ body {
                     sangat baik dalam hal
                     @foreach($des_ki1->where('nilai',4) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -101,9 +101,9 @@ body {
                   @endif
                     @foreach($des_ki1->where('nilai',3) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -116,21 +116,21 @@ body {
                   @endif
                     @foreach($des_ki1->where('nilai', 2) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki1->where('nilai',1)->count() == 0)
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki1->where('nilai', 1) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -166,9 +166,9 @@ body {
                     sangat baik dalam hal
                     @foreach($des_ki2->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -181,9 +181,9 @@ body {
                   @endif
                     @foreach($des_ki2->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -196,21 +196,21 @@ body {
                   @endif
                     @foreach($des_ki2->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki2->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki2->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -221,7 +221,7 @@ body {
             <td style="text-align:center;"> - </td>
           @endif
         </tr>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>B. PENGETAHUAN KI-3</strong></td>
@@ -317,7 +317,7 @@ body {
           </tr>
           @endforelse
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>C. KETERAMPILAN KI-4</strong></td>
@@ -407,7 +407,7 @@ body {
           </tr>
           @endforelse
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>D. KOKULIKULER</strong></td>
@@ -497,8 +497,7 @@ body {
           </tr>
           @endforelse
         </tbody>
-      </table>
-      <div class="page-break"></div>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>E. MUATAN LOKAL KHAS PRIMA INSANI</strong></td>
@@ -589,6 +588,7 @@ body {
           @endforelse
         </tbody>
       </table>
+      <div class="page-break"></div>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>F. MUATAN LOKAL PAI KHAS PRIMA INSANI</strong></td>
@@ -658,7 +658,7 @@ body {
           </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>2. HAFALAN</strong></td>
@@ -686,7 +686,7 @@ body {
           <tr class="sikap">
             <td>2</td>
             <td>
-              Hafalan Do'a
+              Hafalan doa
             </td>
             <td style="text-align:center;">{{$nilai_hafalan->doa}}</td>
             <td class="description">
@@ -712,8 +712,7 @@ body {
           </tr>
           @endif
         </tbody>
-      </table>
-      <div class="page-break"></div>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>3. TAHSIN DAN TAHFIDZ AL-QUR'AN</strong></td>
@@ -776,7 +775,7 @@ body {
             <td>-</td>
           </tr>
         @endif
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td style="height: 30px;"><strong>G. CATATAN TAHSIN TAHFIDZ AL-QUR'AN</strong></td>
@@ -791,6 +790,7 @@ body {
           </td>
         </tr>
       </table>
+      <div class="page-break"></div>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>H. EKSTRAKULIKULER</strong></td>
@@ -853,7 +853,7 @@ body {
           @endforeach
           </tr>
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>I. BUDAYA NILAI PRIMA</strong></td>
@@ -892,9 +892,9 @@ body {
                     sangat baik dalam hal
                     @foreach($proactive->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_proactive->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_proactive->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -907,9 +907,9 @@ body {
                   @endif
                     @foreach($proactive->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_proactive->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_proactive->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -922,21 +922,21 @@ body {
                   @endif
                     @foreach($proactive->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_proactive->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!},
                         @else
                           @if($proactive->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_proactive->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_proactive->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($proactive->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_proactive->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_proactive->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_proactive->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -979,9 +979,9 @@ body {
                     sangat baik dalam hal
                     @foreach($responsible->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_responsible->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_responsible->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -994,9 +994,9 @@ body {
                   @endif
                     @foreach($responsible->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_responsible->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_responsible->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1009,21 +1009,21 @@ body {
                   @endif
                     @foreach($responsible->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_responsible->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!},
                         @else
                           @if($responsible->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_responsible->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_responsible->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($responsible->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_responsible->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_responsible->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_responsible->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1066,9 +1066,9 @@ body {
                     sangat baik dalam hal
                     @foreach($innovative->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_innovative->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_innovative->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1081,9 +1081,9 @@ body {
                   @endif
                     @foreach($innovative->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_innovative->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_innovative->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1096,21 +1096,21 @@ body {
                   @endif
                     @foreach($innovative->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_innovative->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!},
                         @else
                           @if($innovative->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_innovative->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_innovative->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($innovative->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_innovative->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_innovative->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_innovative->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1153,9 +1153,9 @@ body {
                     sangat baik dalam hal
                     @foreach($modest->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_modest->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_modest->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1168,9 +1168,9 @@ body {
                   @endif
                     @foreach($modest->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_modest->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_modest->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1183,21 +1183,21 @@ body {
                   @endif
                     @foreach($modest->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_modest->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!},
                         @else
                           @if($modest->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_modest->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_modest->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($modest->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_modest->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_modest->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_modest->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1240,9 +1240,9 @@ body {
                     sangat baik dalam hal
                     @foreach($achievement->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_achievement->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_achievement->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1255,9 +1255,9 @@ body {
                   @endif
                     @foreach($achievement->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_achievement->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_achievement->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1270,21 +1270,21 @@ body {
                   @endif
                     @foreach($achievement->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_achievement->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!},
                         @else
                           @if($achievement->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_achievement->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_achievement->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($achievement->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_achievement->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_achievement->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_achievement->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -1302,7 +1302,7 @@ body {
             </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td style="height: 30px;"><strong>J. CATATAN WALI KELAS</strong></td>
@@ -1316,7 +1316,7 @@ body {
             @endif
           </td>
         </tr>
-      </table>
+      </table><br>
       <table cellspacing="0" width="100%">
         <tr>
           <td width="50%">

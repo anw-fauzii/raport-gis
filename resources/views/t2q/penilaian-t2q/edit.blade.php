@@ -65,24 +65,41 @@
                   <td class="text-center">{{$anggota_kelas->anggota_kelas->siswa->kelas->nama_kelas}}</td>
                   <td>
                     <input type="hidden" name="anggota_kelas_id[{{$i}}]" value="{{$anggota_kelas->anggota_kelas_id}}">
-                    <input type="text" class="form-control" name="tahfidz_surah[{{$i}}]" value="{{$nilai->tahfidz_surah}}" min="0" max="100" required>
+                    <select class="form-control select2 tahsin-kekurangan"
+                              name="tahfidz_surah[{{$i}}][]" multiple="multiple" style="width: 100%;" required>
+                              <option disabled>-- Pilih Surat --</option>
+                              @foreach ($surat as $s)
+                                  <option value="{{ $s->nama_surat }}" {{in_array($s->nama_surat, explode(", ",$nilai->tahfidz_surah)) ? 'selected' : '' }} >{{ $s->nama_surat }}</option>
+                              @endforeach
+                          </select>
                   </td>
                   <td>
+                    {{-- Konversi string "dan" menjadi array bersih langsung di Blade --}}
+                    @php
+                        $kekurangan_array = $nilai ? array_map('trim', explode(',', str_replace(' dan ', ', ', $nilai->tahfidz_kekurangan))) : [];
+                    @endphp
+                    
                     <select class="form-control select2" multiple="multiple" name="tahfidz_kekurangan[{{$i}}][]" style="width: 100%;" required>
-                      <option value="" disable="true" disabled>-- Perbaikan --</option>
-                      @foreach($komentar as $data)
-                      <option value="{{$data->komentar}}" {{in_array($data->komentar, explode(", ",$nilai->tahfidz_kekurangan)) ? 'selected' : '' }}>{{$data->komentar}}</option>
-                      @endforeach
+                        <option value="" disabled>-- Perbaikan --</option>
+                        @foreach($komentar as $data)
+                        <option value="{{$data->komentar}}" {{ in_array($data->komentar, $kekurangan_array) ? 'selected' : '' }}>{{$data->komentar}}</option>
+                        @endforeach
                     </select>
-                  </td>
-                  <td>
+                    </td>
+
+                    <td>
+                    {{-- Konversi string "dan" menjadi array bersih langsung di Blade --}}
+                    @php
+                        $kelebihan_array = $nilai ? array_map('trim', explode(',', str_replace(' dan ', ', ', $nilai->tahfidz_kelebihan))) : [];
+                    @endphp
+
                     <select class="form-control select2" multiple="multiple" name="tahfidz_kelebihan[{{$i}}][]" style="width: 100%;" required>
-                      <option value="" disable="true" disabled>-- Sudah Bagus --</option>
-                      @foreach($komentar as $data)
-                      <option value="{{$data->komentar}}" {{in_array($data->komentar, explode(", ",$nilai->tahfidz_kelebihan)) ? 'selected' : '' }}>{{$data->komentar}}</option>
-                      @endforeach
+                        <option value="" disabled>-- Sudah Bagus --</option>
+                        @foreach($komentar as $data)
+                        <option value="{{$data->komentar}}" {{ in_array($data->komentar, $kelebihan_array) ? 'selected' : '' }}>{{$data->komentar}}</option>
+                        @endforeach
                     </select>
-                  </td>
+                    </td>
                   <td>
                     <input type="number" class="form-control" name="tahfidz_nilai[{{$i}}]" value="{{$nilai->tahfidz_nilai}}" min="0" max="100" required oninvalid="this.setCustomValidity('Nilai harus berisi antara 0 s/d 100')" oninput="setCustomValidity('')">
                   </td>

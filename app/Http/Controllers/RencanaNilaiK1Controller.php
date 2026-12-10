@@ -29,7 +29,6 @@ class RencanaNilaiK1Controller extends Controller
         if(Auth::user()->hasRole('wali')){
             $title = 'Rencana KI-1/Butir Spiritual';
             $tapel = Tapel::latest()->first();
-
             $guru = Guru::where('user_id', Auth::user()->id)->first();
             $kelas = Kelas::where('guru_id', $guru->id)->latest()->first();
             $data_butir_sikap = ButirSikap::where('kategori_butir_id', 1)->get();

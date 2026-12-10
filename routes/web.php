@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\PenilaianStandarLulusanController;
+use App\Http\Controllers\RencanaStandarLulusanController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
+Route::get('', function () {
     return redirect()->route('login');
 });
 
@@ -93,11 +95,11 @@ Route::resource('/penilaian-mulok',App\Http\Controllers\NilaiMulokController::cl
 Route::get('mulok/eksport/{id}', [App\Http\Controllers\NilaiMulokController::class,'eksport'])->name('mulok.eksport');
 Route::post('mulok/import', [App\Http\Controllers\NilaiMulokController::class,'import'])->name('mulok.import');
 
-Route::resource('/rencana-pelajaran-sholat',App\Http\Controllers\RencanaPelajaranSholatController::class);
 Route::resource('/penilaian-sholat',App\Http\Controllers\NilaiSholatController::class);
 Route::resource('/penilaian-hafalan',App\Http\Controllers\NilaiHafalanController::class);
 Route::resource('/penilaian-t2q',App\Http\Controllers\NilaiT2QController::class);
 Route::resource('/penilaian-tahsin',App\Http\Controllers\NilaiTahsinController::class);
+Route::resource('/penilaian-amalan-ibadah',App\Http\Controllers\NilaiAmalanIbadahController::class);
 
 Route::get('data-siswa', [App\Http\Controllers\SiswaKelasController::class,'wali'])->name('data-siswa-wali');
 Route::get('detail-siswa/{id}', [App\Http\Controllers\SiswaKelasController::class,'detail'])->name('detail-siswa');
@@ -124,11 +126,25 @@ Route::resource('/projek-p5',App\Http\Controllers\p5\P5Controller::class);
 Route::resource('/nilai-p5',App\Http\Controllers\p5\NilaiP5Controller::class);
 Route::resource('/catatan-p5',App\Http\Controllers\p5\CatatanP5Controller::class);
 Route::resource('/deskripsi-p5',App\Http\Controllers\p5\P5DeskripsiController::class);
+Route::resource('/skl', RencanaStandarLulusanController::class);
+Route::resource('/penilaian-skl', PenilaianStandarLulusanController::class);
+Route::get('/skl-aqidah',[RencanaStandarLulusanController::class,'aqidah'])->name('skl-aqidah');
+Route::get('/skl-ibadah',[RencanaStandarLulusanController::class,'ibadah'])->name('skl-ibadah');
+Route::get('/skl-kepribadian',[RencanaStandarLulusanController::class,'kepribadian'])->name('skl-kepribadian');
+Route::get('/skl-kedisiplinan',[RencanaStandarLulusanController::class,'kedisiplinan'])->name('skl-kedisiplinan');
+Route::get('/skl-alquran',[RencanaStandarLulusanController::class,'alquran'])->name('skl-alquran');
+Route::get('/skl-wawasan',[RencanaStandarLulusanController::class,'wawasan'])->name('skl-wawasan');
+Route::get('/skl-lifeskill',[RencanaStandarLulusanController::class,'lifeskill'])->name('skl-lifeskill');
+
 
 //Optimize
 Route::get('/optimize', function() {
     $exitCode = Artisan::call('optimize');
     return '<h1>Clear Config cleared</h1>';
+});
+Route::get('/clear', function () {
+    Artisan::call('optimize:clear');
+    return 'cleared!';
 });
 Route::get('/foo', function () {
     Artisan::call('vendor:publish --tag=flare-config');

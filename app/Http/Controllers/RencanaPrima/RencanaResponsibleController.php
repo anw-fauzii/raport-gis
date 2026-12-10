@@ -27,13 +27,13 @@ class RencanaResponsibleController extends Controller
     public function index()
     {
         if(Auth::user()->hasRole('wali')){
-            $title = 'Rencana Responsible';
+            $title = 'Rencana Reflektif';
             $tapel = Tapel::latest()->first();
             $guru = Guru::where('user_id', Auth::user()->id)->first();
             $kelas = Kelas::where('guru_id', $guru->id)->latest()->first();
-            $data_butir_sikap = ButirSikap::where('kategori_butir_id', 9)->get();
+            $data_butir_sikap = ButirSikap::where('kategori_butir_id', 15)->get();
             $data_rencana_penilaian = RencanaResponsible::join('butir_sikap','rencana_responsible.butir_sikap_id','=','butir_sikap.id')
-            ->select('butir_sikap.kode','butir_sikap.butir_sikap','rencana_responsible.*')->where('kategori_butir_id', 9)->where('kelas_id', $kelas->id)->get();
+            ->select('butir_sikap.kode','butir_sikap.butir_sikap','rencana_responsible.*')->where('kategori_butir_id', 15)->where('kelas_id', $kelas->id)->get();
             return view('walikelas.prima.rencana-responsible.index', compact('title', 'data_rencana_penilaian','data_butir_sikap','kelas'));
         }else{
             return response()->view('errors.403', [abort(403), 403]);

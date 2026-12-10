@@ -48,8 +48,8 @@
                   <th colspan="5" class="text-center">Tahsin</th>
                 </tr>
                 <tr class="text-center">
-                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Jilid/Surah"><b>Jilid/Surah</b></a></td>
-                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Halaman/Ayat"><b>Halaman/Ayat</b></a></td>
+                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Jilid/Surah"><b>Jilid</b></a></td>
+                  <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Halaman/Ayat"><b>Halaman/Surah</b></a></td>
                   <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Nilai"><b>Nilai</b></a></td>
                   <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Kekurangan"><b>Kekurangan</b></a></td>
                   <td><a href="#" type="button"  class="btn btn-sm btn-primary" data-toggle="tooltip" title="Kelebihan"><b>Kelebihan</b></a></td>
@@ -60,25 +60,26 @@
                 @foreach($data_anggota_kelas->sortBy('siswa.nama_lengkap') as $anggota_kelas)
                 <?php $i++; ?>
                 @foreach($anggota_kelas->data_nilai as $nilai)
+                
                 <tr>
                   <td class="text-center">{{$i}}</td>
                   <td>{{$anggota_kelas->anggota_kelas->siswa->nama_lengkap}}</td>           
                   <td class="text-center">{{$anggota_kelas->anggota_kelas->siswa->kelas->nama_kelas}}</td>
                   <td>
                     <input type="hidden" name="anggota_kelas_id[{{$i}}]" value="{{$anggota_kelas->anggota_kelas_id}}">
-                    <select id="category{{$i}}" data-category="{{$i}}" class="form-control select2" name="tahsin_jilid[{{$i}}]" style="width: 100%;" required>
-                      <option value="">-- Jilid / Surah --</option>
+                    <select id="category{{$i}}" data-category="{{$i}}" class="form-control select2 category-jilid" name="tahsin_jilid[{{$i}}]" style="width: 100%;" required>
+                      <option value="">-- Jilid --</option>
                       <option value="Jilid 1" @if($nilai->tahsin_jilid=="Jilid 1") selected @endif>Jilid 1</option>
                       <option value="Jilid 2" @if($nilai->tahsin_jilid=="Jilid 2") selected @endif>Jilid 2</option>
                       <option value="Jilid 3" @if($nilai->tahsin_jilid=="Jilid 3") selected @endif>Jilid 3</option>
                       <option value="Jilid 4" @if($nilai->tahsin_jilid=="Jilid 4") selected @endif>Jilid 4</option>
-                      <option value="Tallaqi Juz 1-5" @if($nilai->tahsin_jilid=="Tallaqi Juz 1-5") selected @endif>Tallaqi Juz 1-5</option>
-                      <option value="Tallaqi Juz 30" @if($nilai->tahsin_jilid=="Tallaqi Juz 30") selected @endif>Tallaqi Juz 30</option>
+                      <option value="Talaqqi Juz 1-5" @if($nilai->tahsin_jilid=="Talaqqi Juz 1-5") selected @endif>Talaqqi Juz 1-5</option>
+                      <option value="Talaqqi Juz 30" @if($nilai->tahsin_jilid=="Talaqqi Juz 30") selected @endif>Talaqqi Juz 30</option>
                       <option value="Ghorib 1" @if($nilai->tahsin_jilid=="Ghorib 1") selected @endif>Ghorib 1</option>
                       <option value="Ghorib 2" @if($nilai->tahsin_jilid=="Ghorib 2") selected @endif>Ghorib 2</option>
                       <option value="Tajwid 1" @if($nilai->tahsin_jilid=="Tajwid 1") selected @endif>Tajwid 1</option>
                       <option value="Tajwid 2" @if($nilai->tahsin_jilid=="Tajwid 2") selected @endif>Tajwid 2</option>
-                      <option value="Al-Qur'an" @if($nilai->tahsin_jilid=="Al-Qur'an") selected @endif>Al-Qur'an</option>
+                      <option value="Tilawah" @if($nilai->tahsin_jilid=="Tilawah") selected @endif>Tilawah</option>
                     </select>
                   </td>
                   <td>
@@ -88,21 +89,32 @@
                     <input type="number" class="form-control" name="tahsin_nilai[{{$i}}]" value="{{$nilai->tahsin_nilai}}" min="0" max="100" required oninvalid="this.setCustomValidity('Nilai harus berisi antara 0 s/d 100')" oninput="setCustomValidity('')">
                   </td>
                   <td>
+                    {{-- Konversi string "dan" menjadi array bersih langsung di Blade --}}
+                    @php
+                        $kekurangan_array = $nilai ? array_map('trim', explode(',', str_replace(' serta ', ', ', $nilai->tahsin_kekurangan))) : [];
+                    @endphp
+                    
                     <select class="form-control select2" multiple="multiple" name="tahsin_kekurangan[{{$i}}][]" style="width: 100%;" required>
-                      <option value="" disable="true" disabled>-- Perbaikan --</option>
-                      @foreach($komentar as $data)
-                      <option value="{{$data->komentar}}" {{in_array($data->komentar, explode(", ",$nilai->tahsin_kekurangan)) ? 'selected' : '' }}>{{$data->jenis}} - {{$data->komentar}}</option>
-                      @endforeach
+                        <option value="" disabled>-- Perbaikan --</option>
+                        @foreach($komentar as $data)
+                        <option value="{{$data->komentar}}" {{ in_array($data->komentar, $kekurangan_array) ? 'selected' : '' }}>{{$data->komentar}}</option>
+                        @endforeach
                     </select>
-                  </td>
-                  <td>
+                    </td>
+
+                    <td>
+                    {{-- Konversi string "dan" menjadi array bersih langsung di Blade --}}
+                    @php
+                        $kelebihan_array = $nilai ? array_map('trim', explode(',', str_replace(' serta ', ', ', $nilai->tahsin_kelebihan))) : [];
+                    @endphp
+
                     <select class="form-control select2" multiple="multiple" name="tahsin_kelebihan[{{$i}}][]" style="width: 100%;" required>
-                      <option value="" disable="true" disabled>-- Sudah Bagus --</option>
-                      @foreach($komentar as $data)
-                      <option value="{{$data->komentar}}" {{in_array($data->komentar, explode(", ",$nilai->tahsin_kelebihan)) ? 'selected' : '' }}>{{$data->jenis}} - {{$data->komentar}}</option>
-                      @endforeach
+                        <option value="" disabled>-- Sudah Bagus --</option>
+                        @foreach($komentar as $data)
+                        <option value="{{$data->komentar}}" {{ in_array($data->komentar, $kelebihan_array) ? 'selected' : '' }}>{{$data->komentar}}</option>
+                        @endforeach
                     </select>
-                  </td>
+                    </td>
                 </tr>
                 @endforeach
                 @endforeach
@@ -152,4 +164,6 @@
     btn.form.submit();
   }
 </script>
+
+
 @stop

@@ -84,6 +84,11 @@ class NilaiMulokController extends Controller
                             }else{
                                 $rumus = (($request->nilai_ph[$count_penilaian][$cound_siswa] * 2) + $request->nilai_npas[$count_penilaian][$cound_siswa])/3;
                             }
+                            if($request->nilai_npts[$count_penilaian][$cound_siswa]){
+                                $rumus = (($request->nilai_ph[$count_penilaian][$cound_siswa] * 2) + $request->nilai_npts[$count_penilaian][$cound_siswa]+$request->nilai_npas[$count_penilaian][$cound_siswa])/4;
+                            }else{
+                                $rumus = (($request->nilai_ph[$count_penilaian][$cound_siswa] * 2) + $request->nilai_npas[$count_penilaian][$cound_siswa])/3;
+                            }
                             $data_nilai = array(
                                 'anggota_kelas_id'  => $request->anggota_kelas_id[$cound_siswa],
                                 'rencana_mulok_id' => $request->rencana_mulok_id[$count_penilaian],
@@ -109,9 +114,9 @@ class NilaiMulokController extends Controller
                         'anggota_kelas_id'  => $request->anggota_kelas_id[$cound_siswa],
                         'pembelajaran_id' => $request->pembelajaran_id,
                         'nilai_raport' => $nilai_kd,
-                        'predikat_a' => 92,
-                        'predikat_b' => 83,
-                        'predikat_c' => 75,
+                        'predikat_a' => 90,
+                        'predikat_b' => 78,
+                        'predikat_c' => 66,
                         'created_at'  => Carbon::now(),
                         'updated_at'  => Carbon::now(),
                     );
@@ -174,7 +179,7 @@ class NilaiMulokController extends Controller
                 }
                 $nilai_rapot = NilaiRapotMulok::where('pembelajaran_id', $decrypted)->get();
                 $title = 'Edit Nilai '.$pembelajaran->mapel->nama_mapel;
-                return view('guru.penilaian-mulok.edit', compact('title','nilai_rapot', 'pembelajaran', 'data_anggota_kelas', 'data_kode_penilaian','count_kd', 'count_kd_nilai', 'data_kd_nilai',));
+                return view('guru.penilaian-mulok.edit', compact('title','nilai_rapot', 'pembelajaran', 'data_anggota_kelas', 'data_kode_penilaian','count_kd', 'count_kd_nilai', 'data_kd_nilai'));
             }
         }else{
             return response()->view('errors.403', [abort(403), 403]);
@@ -223,9 +228,9 @@ class NilaiMulokController extends Controller
                             'anggota_kelas_id'  => $request->anggota_kelas_id[$cound_siswa],
                             'pembelajaran_id' => $request->pembelajaran_id,
                             'nilai_raport' => $nilai_kd,
-                            'predikat_a' => 92,
-                            'predikat_b' => 83,
-                            'predikat_c' => 75,
+                            'predikat_a' => 90,
+                            'predikat_b' => 78,
+                            'predikat_c' => 66,
                             'created_at'  => Carbon::now(),
                             'updated_at'  => Carbon::now(),
                         );

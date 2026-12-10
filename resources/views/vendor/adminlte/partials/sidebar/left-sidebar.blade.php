@@ -147,7 +147,7 @@
         @endrole
         @role('mapel')
         <li class="nav-header">Rencana Penilaian</li>
-        <li class="nav-item has-treeview {{(request()->is('rencana-k1*','rencana-k2*','rencana-k3*','rencana-k4*','rencana-kokulikuler*')) ? 'menu-open' :''}}">
+        {{-- <li class="nav-item has-treeview {{(request()->is('rencana-k1*','rencana-k2*','rencana-k3*','rencana-k4*','rencana-kokulikuler*')) ? 'menu-open' :''}}">
           <a href="#" class="nav-link {{(request()->is('rencana-k1*','rencana-k2*','rencana-k3*','rencana-k4*','rencana-kokulikuler*')) ? 'active' :''}}">
             <i class="nav-icon fas fa-list-ol"></i>
             <p>
@@ -189,7 +189,7 @@
               </a>
             </li>
           </ul>
-        </li>
+        </li> --}}
         <li class="nav-item">
           <a href="{{route('rencana-mulok.index')}}" class="nav-link {{(request()->is('rencana-mulok')) ? 'active' :''}}">
             <i class="nav-icon fas fa-globe"></i>
@@ -211,38 +211,46 @@
             <li class="nav-item">
               <a href="{{route('rencana-proactive.index')}}" class="nav-link {{(request()->is('rencana-proactive')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Proactive</p>
+                <p>Pemikir Kritis</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('rencana-responsible.index')}}" class="nav-link {{(request()->is('rencana-responsible')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Responsible</p>
+                <p>Reflektif</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('rencana-innovative.index')}}" class="nav-link {{(request()->is('rencana-innovative')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Innovative</p>
+                <p>Inovatif</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('rencana-modest.index')}}" class="nav-link {{(request()->is('rencana-modest')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Modest</p>
+                <p>Mandiri</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('rencana-achievement.index')}}" class="nav-link {{(request()->is('rencana-achievement')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Achievement</p>
+                <p>Adaptif</p>
               </a>
             </li>
           </ul>
         </li>
+        <li class="nav-item">
+          <a href="{{route('skl.index')}}" class="nav-link {{(request()->is('skl')) ? 'active' :''}}">
+            <i class="nav-icon fas fa-award"></i>
+            <p>
+              SKL
+            </p>
+          </a>
+        </li>
         @endrole
         <li class="nav-header">Penilaian</li>
-        <li class="nav-item has-treeview {{(request()->is('penilaian-k1*','penilaian-k2*','penilaian-k3*','penilaian-k4*','penilaian-kokulikuler*')) ? 'menu-open' :''}}">
+        {{-- <li class="nav-item has-treeview {{(request()->is('penilaian-k1*','penilaian-k2*','penilaian-k3*','penilaian-k4*','penilaian-kokulikuler*')) ? 'menu-open' :''}}">
           <a href="#" class="nav-link {{(request()->is('penilaian-k1*','penilaian-k2*','penilaian-k3*','penilaian-k4*','penilaian-kokulikuler*')) ? 'active' :''}}">
             <i class="nav-icon fas fa-list-ol"></i>
             <p>
@@ -284,7 +292,7 @@
               </a>
             </li>
           </ul>
-        </li>
+        </li> --}}
         <li class="nav-item">
           <a href="{{route('penilaian-mulok.index')}}" class="nav-link {{(request()->is('penilaian-mulok')) ? 'active' :''}}">
             <i class="nav-icon fas fa-globe"></i>
@@ -298,7 +306,7 @@
           <a href="#" class="nav-link {{(request()->is('penilaian-proactive','penilaian-innovative','penilaian-responsible','penilaian-modest','penilaian-achievement')) ? 'active' :''}}">
             <i class="nav-icon fas fa-star"></i>
             <p>
-              Penilaian PRIMA
+              Nilai PRIMA
               <i class="fas fa-angle-left right"></i>
             </p>
           </a>
@@ -306,31 +314,84 @@
             <li class="nav-item">
               <a href="{{route('penilaian-proactive.index')}}" class="nav-link {{(request()->is('penilaian-proactive')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Proactive</p>
+                <p>Pemikir Kritis</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('penilaian-responsible.index')}}" class="nav-link {{(request()->is('penilaian-responsible')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Responsible</p>
+                <p>Reflektif</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('penilaian-innovative.index')}}" class="nav-link {{(request()->is('penilaian-innovative')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Innovative</p>
+                <p>Inovatif</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('penilaian-modest.index')}}" class="nav-link {{(request()->is('penilaian-modest')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Modest</p>
+                <p>Mandiri</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="{{route('penilaian-achievement.index')}}" class="nav-link {{(request()->is('penilaian-achievement')) ? 'active' :''}}">
                 <i class="fas fa-check-square nav-icon"></i>
-                <p>Achievement</p>
+                <p>Adaptif</p>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item has-treeview {{(request()->is('skl-aqidah','skl-ibadah','skl-kepribadian','skl-kedisiplinan','skl-alquran','skl-wawasan','skl-lifeskill')) ? 'menu-open' :''}}">
+          <a href="#" class="nav-link {{(request()->is('skl-aqidah','skl-ibadah','skl-kepribadian','skl-kedisiplinan','skl-alquran','skl-wawasan','skl-lifeskill')) ? 'active' :''}}">
+            <i class="nav-icon fas fa-award"></i>
+            <p>
+              SKL
+              <i class="fas fa-angle-left right"></i>
+            </p>
+          </a>
+          <ul class="nav nav-treeview bg-secondary">
+            <li class="nav-item">
+              <a href="{{route('skl-aqidah')}}" class="nav-link {{(request()->is('skl-aqidah')) ? 'active' :''}}">
+                <i class="fas fa-check-square nav-icon"></i>
+                <p>Aqidah</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{route('skl-ibadah')}}" class="nav-link {{(request()->is('skl-ibadah')) ? 'active' :''}}">
+                <i class="fas fa-check-square nav-icon"></i>
+                <p>Ibadah</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{route('skl-kepribadian')}}" class="nav-link {{(request()->is('skl-kepribadian')) ? 'active' :''}}">
+                <i class="fas fa-check-square nav-icon"></i>
+                <p>Kepribadian</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{route('skl-kedisiplinan')}}" class="nav-link {{(request()->is('skl-kedisiplinan')) ? 'active' :''}}">
+                <i class="fas fa-check-square nav-icon"></i>
+                <p>Kedisiplinan</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{route('skl-alquran')}}" class="nav-link {{(request()->is('skl-alquran')) ? 'active' :''}}">
+                <i class="fas fa-check-square nav-icon"></i>
+                <p>Alquran</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{route('skl-wawasan')}}" class="nav-link {{(request()->is('skl-wawasan')) ? 'active' :''}}">
+                <i class="fas fa-check-square nav-icon"></i>
+                <p>Wawasan</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{route('skl-lifeskill')}}" class="nav-link {{(request()->is('skl-lifeskill')) ? 'active' :''}}">
+                <i class="fas fa-check-square nav-icon"></i>
+                <p>Life Skill</p>
               </a>
             </li>
           </ul>
@@ -365,7 +426,7 @@
           </ul>
         </li>
         @endrole
-        <li class="nav-item has-treeview {{(request()->is('penilaian-pramuka','penilaian-ekstrakulikuler')) ? 'menu-open' :''}}">
+        {{-- <li class="nav-item has-treeview {{(request()->is('penilaian-pramuka','penilaian-ekstrakulikuler')) ? 'menu-open' :''}}">
           <a href="#" class="nav-link {{(request()->is('penilaian-pramuka','penilaian-ekstrakulikuler')) ? 'active' :''}}">
             <i class="nav-icon fas fa-book-reader"></i>
             <p>
@@ -389,7 +450,7 @@
               </a>
             </li>
           </ul>
-        </li>
+        </li> --}}
         
         @endrole
         @role('t2q')
@@ -422,6 +483,14 @@
             <i class="nav-icon fas fa-quran"></i>
             <p>
               Tahfidz
+            </p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{route('penilaian-amalan-ibadah.index')}}" class="nav-link {{(request()->is('penilaian-amalan-ibadah*')) ? 'active' :''}}">
+            <i class="nav-icon fas fa-praying-hands"></i>
+            <p>
+              Amalan Ibadah
             </p>
           </a>
         </li>
@@ -468,14 +537,14 @@
             </p>
           </a>
         </li>   
-        <li class="nav-item">
+        {{-- <li class="nav-item">
           <a href="{{route('kenaikan-siswa.index')}}" class="nav-link {{(request()->is('kenaikan-siswa*')) ? 'active' :''}}"">
             <i class="nav-icon fas fa-clipboard-check"></i>
             <p>
               Kenaikan Siswa
             </p>
           </a>
-        </li>
+        </li> --}}
         <li class="nav-item">
           <a href="{{route('leger')}}" class="nav-link {{(request()->is('leger-nilai')) ? 'active' :''}}"">
             <i class="nav-icon fas fa-table"></i>

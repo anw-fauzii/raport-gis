@@ -42,14 +42,14 @@ class NilaiModestController extends Controller
                 if ($count_kd_nilai == 0) {
                     $data_rencana_penilaian = RencanaModest::where('kelas_id', $kelas->id)->orderBy('butir_sikap_id', 'ASC')->get();
                     $count_kd = count($data_rencana_penilaian);
-                    $title = 'Input Nilai modest';
+                    $title = 'Input Nilai Mandiri';
                     return view('walikelas.prima.penilaian-modest.create', compact('title', 'data_anggota_kelas', 'data_rencana_penilaian', 'count_kd'));
                 } else {
                     foreach ($data_anggota_kelas as $anggota_kelas) {
                         $data_nilai = NilaiModest::whereIn('rencana_modest_id', $id_data_rencana_penilaian)->where('anggota_kelas_id', $anggota_kelas->id)->get();
                         $anggota_kelas->data_nilai = $data_nilai;
                     }
-                    $title = 'Edit Nilai modest';
+                    $title = 'Edit Nilai Mandiri';
                     return view('walikelas.prima.penilaian-modest.edit', compact('title', 'data_anggota_kelas', 'count_kd_nilai', 'data_kd_nilai','kelas'));
                 }
             }
@@ -94,7 +94,7 @@ class NilaiModestController extends Controller
                     $store_data_penilaian = $data_penilaian_siswa;
                 }
                 NilaiModest::insert($store_data_penilaian);
-                return redirect()->back()->with('success', 'Data Nilai modest berhasil disimpan.');
+                return redirect()->back()->with('success', 'Data Nilai Mandiri berhasil disimpan.');
             }
         }else{
             return response()->view('errors.403', [abort(403), 403]);
@@ -143,7 +143,7 @@ class NilaiModestController extends Controller
                     $nilai->update($data_nilai);
                 }
             }
-            return redirect()->back()->with('success', 'Data Nilai modest berhasil edit.');
+            return redirect()->back()->with('success', 'Data Nilai Mandiri berhasil edit.');
         }else{
             return response()->view('errors.403', [abort(403), 403]);
         }

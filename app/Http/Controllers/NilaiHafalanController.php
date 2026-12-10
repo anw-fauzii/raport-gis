@@ -62,58 +62,58 @@ class NilaiHafalanController extends Controller
                 $anggota = AnggotaKelas::find($request->anggota_kelas_id[$cound_siswa]);
                 $kelas_id = Kelas::find($anggota->kelas_id);
                 if($kelas_id->tingkatan_kelas == 1){
-                    $kompetensi_hadis = "ciri-ri orang munafiq.";
-                    $kompetensi_doa = "do'a mengumpulkan kebaikan di dunia dan akhirat.";
-                    $kompetensi_hikmah = "kemuliaan seseorang.";
+                    $kompetensi_hadis = "mencintai sesama muslim.";
+                    $kompetensi_doa = "mendoakan orang yang menjamu tamu.";
+                    $kompetensi_hikmah = "ilmu adalah cahaya beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 2){
-                    $kompetensi_hadis = "ciri muslim sejati.";
-                    $kompetensi_doa = "do'a agar amalan diterima.";
-                    $kompetensi_hikmah = "belajar di waktu kecil.";
+                    $kompetensi_hadis = "ridho Allah Swt. dan Orangtua.";
+                    $kompetensi_doa = "keluar rumah.";
+                    $kompetensi_hikmah = "perumpamaan ilmu beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 3){
-                    $kompetensi_hadis = "dosa besar.";
-                    $kompetensi_doa = "do'a agar dimudahkan.";
-                    $kompetensi_hikmah = "berpikir sebelum bertindak.";
+                    $kompetensi_hadis = "bersin.";
+                    $kompetensi_doa = "ketika bersin.";
+                    $kompetensi_hikmah = "waktu beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 4){
-                    $kompetensi_hadis = "ancaman bagi yang meninggalkan shalat.";
-                    $kompetensi_doa = "do'a agar setiap urusan berakhir dengan baik.";
-                    $kompetensi_hikmah = "buahnya cermat akan mendapatkan keselamatan.";
+                    $kompetensi_hadis = "tiga amalan yang tak akan terputus pahalanya beserta artinya.";
+                    $kompetensi_doa = "sayyidul istighfar beserta artinya.";
+                    $kompetensi_hikmah = "memperbaiki diri beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 5){
-                    $kompetensi_hadis = "salah satu amalan yang dicintai allah swt.";
-                    $kompetensi_doa = "do'a memohon perlindungan dari bisikan setan.";
-                    $kompetensi_hikmah = "larangan meghina orang miskin.";
+                    $kompetensi_hadis = "menunjukkan kepada kebaikan beserta artinya.";
+                    $kompetensi_doa = "berlindung dari pintu-pintu keburukan beserta artinya.";
+                    $kompetensi_hikmah = "menjaga lisan beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 6){
-                    $kompetensi_hadis = "salah satu tanda keislaman seseorang.";
-                    $kompetensi_doa = "do'a dijadikan hamba yang shaleh.";
-                    $kompetensi_hikmah = "persahabatan dan tabi'at.";
+                    $kompetensi_hadis = "salah satu tanda keislaman seseorang beserta artinya.";
+                    $kompetensi_doa = "dijadikan hamba yang saleh beserta artinya.";
+                    $kompetensi_hikmah = "persahabatan dan tabiat beserta artinya.";
                 }
-                if($request->hadis[$cound_siswa] < 75){
-                    $deskripsi_hadis = "Ananda kurang dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
-                }else if($request->hadis[$cound_siswa] < 84){
-                    $deskripsi_hadis = "Ananda cukup dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
-                }else if($request->hadis[$cound_siswa] < 93){
-                    $deskripsi_hadis = "Ananda baik dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
+                if($request->hadis[$cound_siswa] < 66){
+                    $deskripsi_hadis = "Ananda mulai berkembang dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
+                }else if($request->hadis[$cound_siswa] < 78){
+                    $deskripsi_hadis = "Ananda sedang berkembang dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
+                }else if($request->hadis[$cound_siswa] < 90){
+                    $deskripsi_hadis = "Ananda berkembang sesuai harapan dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
                 }else if($request->hadis[$cound_siswa] <= 100){
-                    $deskripsi_hadis = "Ananda sangat baik dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
+                    $deskripsi_hadis = "Ananda sangat berkembang dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
                 }
                 
-                if($request->doa[$cound_siswa] < 75){
-                    $deskripsi_doa = "Ananda kurang dalam menghafal ".$kompetensi_doa;
-                }else if($request->doa[$cound_siswa] < 84){
-                    $deskripsi_doa = "Ananda cukup dalam menghafal ".$kompetensi_doa;
-                }else if($request->doa[$cound_siswa] < 93){
-                    $deskripsi_doa = "Ananda baik dalam menghafal ".$kompetensi_doa;
+                if($request->doa[$cound_siswa] < 66){
+                    $deskripsi_doa = "Ananda mulai berkembang dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
+                }else if($request->doa[$cound_siswa] < 78){
+                    $deskripsi_doa = "Ananda sedang berkembang dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
+                }else if($request->doa[$cound_siswa] < 90){
+                    $deskripsi_doa = "Ananda berkembang sesuai harapan dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
                 }else if($request->doa[$cound_siswa] <= 100){
-                    $deskripsi_doa = "Ananda sangat baik dalam menghafal ".$kompetensi_doa;
+                    $deskripsi_doa = "Ananda sangat berkembang dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
                 }
                 
-                if($request->hikmah[$cound_siswa] < 75){
-                    $deskripsi_hikmah = "Ananda kurang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
-                }else if($request->hikmah[$cound_siswa] < 84){
-                    $deskripsi_hikmah = "Ananda cukup dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
-                }else if($request->hikmah[$cound_siswa] < 93){
-                    $deskripsi_hikmah = "Ananda baik dalam menghafal dan memahami kata-kata hikmah tentang".$kompetensi_hikmah;
+                if($request->hikmah[$cound_siswa] < 66){
+                    $deskripsi_hikmah = "Ananda mulai berkembang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
+                }else if($request->hikmah[$cound_siswa] < 78){
+                    $deskripsi_hikmah = "Ananda sedang berkembang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
+                }else if($request->hikmah[$cound_siswa] < 90){
+                    $deskripsi_hikmah = "Ananda berkembang sesuai harapan dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
                 }else if($request->hikmah[$cound_siswa] <= 100){
-                    $deskripsi_hikmah = "Ananda sangat baik dalam menghafal dan memahami kata-kata hikmah tentang".$kompetensi_hikmah;
+                    $deskripsi_hikmah = "Ananda sangat berkembang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
                 }
 
                 $data_nilai = array(
@@ -193,59 +193,59 @@ class NilaiHafalanController extends Controller
                 $anggota = AnggotaKelas::find($request->anggota_kelas_id[$cound_siswa]);
                 $kelas_id = Kelas::find($anggota->kelas_id);
                 if($kelas_id->tingkatan_kelas == 1){
-                    $kompetensi_hadis = "ciri-ri orang munafiq.";
-                    $kompetensi_doa = "do'a mengumpulkan kebaikan di dunia dan akhirat.";
-                    $kompetensi_hikmah = "kemuliaan seseorang.";
+                    $kompetensi_hadis = "mencintai sesama muslim.";
+                    $kompetensi_doa = "mendoakan orang yang menjamu tamu.";
+                    $kompetensi_hikmah = "ilmu adalah cahaya beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 2){
-                    $kompetensi_hadis = "ciri muslim sejati.";
-                    $kompetensi_doa = "do'a agar amalan diterima.";
-                    $kompetensi_hikmah = "belajar di waktu kecil.";
+                    $kompetensi_hadis = "ridho Allah Swt. dan Orangtua.";
+                    $kompetensi_doa = "keluar rumah.";
+                    $kompetensi_hikmah = "perumpamaan ilmu beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 3){
-                    $kompetensi_hadis = "dosa besar.";
-                    $kompetensi_doa = "do'a agar dimudahkan.";
-                    $kompetensi_hikmah = "berpikir sebelum bertindak.";
+                    $kompetensi_hadis = "bersin.";
+                    $kompetensi_doa = "ketika bersin.";
+                    $kompetensi_hikmah = "waktu beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 4){
-                    $kompetensi_hadis = "ancaman bagi yang meninggalkan shalat.";
-                    $kompetensi_doa = "do'a agar setiap urusan berakhir dengan baik.";
-                    $kompetensi_hikmah = "buahnya cermat akan mendapatkan keselamatan.";
+                    $kompetensi_hadis = "tiga amalan yang tak akan terputus pahalanya beserta artinya.";
+                    $kompetensi_doa = "sayyidul istighfar beserta artinya.";
+                    $kompetensi_hikmah = "memperbaiki diri beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 5){
-                    $kompetensi_hadis = "salah satu amalan yang dicintai allah swt.";
-                    $kompetensi_doa = "do'a memohon perlindungan dari bisikan setan.";
-                    $kompetensi_hikmah = "larangan meghina orang miskin.";
+                    $kompetensi_hadis = "menunjukkan kepada kebaikan beserta artinya.";
+                    $kompetensi_doa = "berlindung dari pintu-pintu keburukan beserta artinya.";
+                    $kompetensi_hikmah = "menjaga lisan beserta artinya.";
                 }else if($kelas_id->tingkatan_kelas == 6){
-                    $kompetensi_hadis = "salah satu tanda keislaman seseorang.";
-                    $kompetensi_doa = "do'a dijadikan hamba yang shaleh.";
-                    $kompetensi_hikmah = "persahabatan dan tabi'at.";
+                    $kompetensi_hadis = "salah satu tanda keislaman seseorang beserta artinya.";
+                    $kompetensi_doa = "dijadikan hamba yang saleh beserta artinya.";
+                    $kompetensi_hikmah = "persahabatan dan tabiat beserta artinya.";
                 }
 
-                if($request->hadis[$cound_siswa] < 75){
-                    $deskripsi_hadis = "Ananda kurang dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
-                }else if($request->hadis[$cound_siswa] < 84){
-                    $deskripsi_hadis = "Ananda cukup dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
-                }else if($request->hadis[$cound_siswa] < 93){
-                    $deskripsi_hadis = "Ananda baik dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
+                if($request->hadis[$cound_siswa] < 66){
+                    $deskripsi_hadis = "Ananda mulai berkembang dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
+                }else if($request->hadis[$cound_siswa] < 78){
+                    $deskripsi_hadis = "Ananda sedang berkembang dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
+                }else if($request->hadis[$cound_siswa] < 90){
+                    $deskripsi_hadis = "Ananda berkembang sesuai harapan dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
                 }else if($request->hadis[$cound_siswa] <= 100){
-                    $deskripsi_hadis = "Ananda sangat baik dalam menghafal dan memahami hadist tentang ".$kompetensi_hadis;
+                    $deskripsi_hadis = "Ananda sangat berkembang dalam menghafal dan memahami hadis tentang ".$kompetensi_hadis;
                 }
                 
-                if($request->doa[$cound_siswa] < 75){
-                    $deskripsi_doa = "Ananda kurang dalam menghafal ".$kompetensi_doa;
-                }else if($request->doa[$cound_siswa] < 84){
-                    $deskripsi_doa = "Ananda cukup dalam menghafal ".$kompetensi_doa;
-                }else if($request->doa[$cound_siswa] < 93){
-                    $deskripsi_doa = "Ananda baik dalam menghafal ".$kompetensi_doa;
+                if($request->doa[$cound_siswa] < 66){
+                    $deskripsi_doa = "Ananda mulai berkembang dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
+                }else if($request->doa[$cound_siswa] < 78){
+                    $deskripsi_doa = "Ananda sedang berkembang dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
+                }else if($request->doa[$cound_siswa] < 90){
+                    $deskripsi_doa = "Ananda berkembang sesuai harapan dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
                 }else if($request->doa[$cound_siswa] <= 100){
-                    $deskripsi_doa = "Ananda sangat baik dalam menghafal ".$kompetensi_doa;
+                    $deskripsi_doa = "Ananda sangat berkembang dalam menghafal dan memahami doa tentang ".$kompetensi_doa;
                 }
                 
-                if($request->hikmah[$cound_siswa] < 75){
-                    $deskripsi_hikmah = "Ananda kurang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
-                }else if($request->hikmah[$cound_siswa] < 84){
-                    $deskripsi_hikmah = "Ananda cukup dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
-                }else if($request->hikmah[$cound_siswa] < 93){
-                    $deskripsi_hikmah = "Ananda baik dalam menghafal dan memahami kata-kata hikmah tentang".$kompetensi_hikmah;
+                if($request->hikmah[$cound_siswa] < 66){
+                    $deskripsi_hikmah = "Ananda mulai berkembang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
+                }else if($request->hikmah[$cound_siswa] < 78){
+                    $deskripsi_hikmah = "Ananda sedang berkembang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
+                }else if($request->hikmah[$cound_siswa] < 90){
+                    $deskripsi_hikmah = "Ananda berkembang sesuai harapan dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
                 }else if($request->hikmah[$cound_siswa] <= 100){
-                    $deskripsi_hikmah = "Ananda sangat baik dalam menghafal dan memahami kata-kata hikmah tentang".$kompetensi_hikmah;
+                    $deskripsi_hikmah = "Ananda sangat berkembang dalam menghafal dan memahami kata-kata hikmah tentang ".$kompetensi_hikmah;
                 }
                 $data_nilai = array(
                     'hadis'  => $request->hadis[$cound_siswa],

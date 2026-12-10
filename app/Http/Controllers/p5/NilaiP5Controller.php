@@ -30,7 +30,7 @@ class NilaiP5Controller extends Controller
             $tapel = Tapel::latest()->first();
 
             $guru = Guru::where('user_id', Auth::user()->id)->first();
-            $id_kelas = Kelas::where('tapel_id', $tapel->id)->get('id');
+            $id_kelas = Kelas::where('tapel_id', $tapel->id)->where('guru_id', $guru->id)->get('id');
 
             $data_penilaian = P5::whereIn('kelas_id', $id_kelas)->get();
 

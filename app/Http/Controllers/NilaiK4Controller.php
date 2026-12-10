@@ -105,8 +105,8 @@ class NilaiK4Controller extends Controller
                         'anggota_kelas_id'  => $request->anggota_kelas_id[$cound_siswa],
                         'pembelajaran_id' => $request->pembelajaran_id,
                         'nilai_raport' => $nilai_kd,
-                        'predikat_a' => 92,
-                            'predikat_b' => 83,
+                        'predikat_a' => 93,
+                            'predikat_b' => 84,
                             'predikat_c' => 75,
                         'created_at'  => Carbon::now(),
                         'updated_at'  => Carbon::now(),
@@ -170,7 +170,7 @@ class NilaiK4Controller extends Controller
                 }
                 $nilai_rapot = NilaiRapotK4::where('pembelajaran_id', $decrypted)->get();
                 $title = 'Edit Nilai KI-4 '.$pembelajaran->mapel->nama_mapel;
-                return view('guru.penilaian-k4.edit', compact('title','nilai_rapot', 'pembelajaran', 'data_anggota_kelas', 'data_kode_penilaian','count_kd', 'count_kd_nilai', 'data_kd_nilai',));
+                return view('guru.penilaian-k4.edit', compact('title','nilai_rapot', 'pembelajaran', 'data_anggota_kelas', 'data_kode_penilaian','count_kd', 'count_kd_nilai', 'data_kd_nilai'));
             }
         }else{
             return response()->view('errors.403', [abort(403), 403]);
@@ -211,7 +211,7 @@ class NilaiK4Controller extends Controller
                             'anggota_kelas_id'  => $request->anggota_kelas_id[$cound_siswa],
                             'pembelajaran_id' => $request->pembelajaran_id,
                             'nilai_raport' => $nilai_kd,
-                            'predikat_a' => 92,
+                            'predikat_a' => 94,
                             'predikat_b' => 83,
                             'predikat_c' => 75,
                             'created_at'  => Carbon::now(),

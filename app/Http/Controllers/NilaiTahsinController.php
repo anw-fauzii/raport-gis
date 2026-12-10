@@ -59,12 +59,14 @@ class NilaiTahsinController extends Controller
     {
         if(Auth::user()->hasRole('t2q')){
             for ($cound_siswa = 1; $cound_siswa <= $request->jumlah; $cound_siswa++) {
+                $kelebihan = collect($request->tahsin_kelebihan[$cound_siswa] ?? [])->join(', ', ' serta ');
+                $kekurangan = collect($request->tahsin_kekurangan[$cound_siswa] ?? [])->join(', ', ' serta ');
                 $data_nilai = array(
                     'anggota_kelas_id'  => $request->anggota_kelas_id[$cound_siswa],
                     'tahsin_jilid'  => $request->tahsin_jilid[$cound_siswa],
                     'tahsin_halaman'  => $request->tahsin_halaman[$cound_siswa],
-                    'tahsin_kekurangan'  => implode(", ",$request->tahsin_kekurangan[$cound_siswa]),
-                    'tahsin_kelebihan'  => implode(", ",$request->tahsin_kelebihan[$cound_siswa]),
+                    'tahsin_kekurangan'  => $kekurangan,
+                    'tahsin_kelebihan'  => $kelebihan,
                     'tahsin_nilai'  => $request->tahsin_nilai[$cound_siswa],
                     'created_at'  => Carbon::now(),
                     'updated_at'  => Carbon::now(),
@@ -100,11 +102,11 @@ class NilaiTahsinController extends Controller
         if(Auth::user()->hasRole('t2q')){
             $guru = Guru::where('user_id', Auth::user()->id)->first();
             $tapel = Tapel::latest()->first();
-            $data_anggota_kelas = AnggotaT2Q::where('guru_id', $guru->id)->where('tingkat',$id)->where('tapel_id', $tapel->id)->get();
+            $data_anggota_kelas = AnggotaT2Q::where('guru_id', $guru->id)->where('tingkat',$id)->where('tapel_id', $tapel->id)->orderBy('anggota_kelas_id')->get();
             $cek_nilai = NilaiT2Q::join('anggota_t2q','nilai_t2q.anggota_kelas_id','=','anggota_t2q.anggota_kelas_id')
             ->where('guru_id', $guru->id)->where('tapel_id', $tapel->id)->where('anggota_t2q.tingkat',$id)->get();
             $count_kd_nilai = count($cek_nilai);
-            $komentar = Komentar::all();
+            $komentar = Komentar::where('jenis', '!=', 1)->get();
 
             if ($count_kd_nilai == 0) {
                 $title = 'Input Nilai Tahsin';
@@ -134,16 +136,19 @@ class NilaiTahsinController extends Controller
         if(Auth::user()->hasRole('t2q')){
             for ($cound_siswa = 1; $cound_siswa <= $request->jumlah; $cound_siswa++) {
                 $nilai = NilaiT2Q::where('anggota_kelas_id', $request->anggota_kelas_id[$cound_siswa])->first();
+                $kelebihan = collect($request->tahsin_kelebihan[$cound_siswa] ?? [])->join(', ', ' serta ');
+                $kekurangan = collect($request->tahsin_kekurangan[$cound_siswa] ?? [])->join(', ', ' serta ');
                 $data_nilai = array(
                     'tahsin_jilid'  => $request->tahsin_jilid[$cound_siswa],
                     'tahsin_halaman'  => $request->tahsin_halaman[$cound_siswa],
-                    'tahsin_kekurangan'  => implode(", ",$request->tahsin_kekurangan[$cound_siswa]),
-                    'tahsin_kelebihan'  => implode(", ",$request->tahsin_kelebihan[$cound_siswa]),
+                    'tahsin_kekurangan'  => $kekurangan,
+                    'tahsin_kelebihan'  => $kelebihan,
                     'tahsin_nilai'  => $request->tahsin_nilai[$cound_siswa],
                     'updated_at'  => Carbon::now(),
                 );
-                $nilai->update($data_nilai);  
+                $nilai->update($data_nilai); 
             }
+
             return redirect('penilaian-tahsin')->with('success', 'Data nilai tahsin tahfidz berhasil diupdate.');
         }else{
             return response()->view('errors.403', [abort(403), 403]);

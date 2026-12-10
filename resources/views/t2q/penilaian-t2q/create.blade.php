@@ -60,7 +60,13 @@
                         <td class="text-center">{{$anggota_kelas->anggota_kelas->siswa->kelas->nama_kelas}}</td>
                         <td>
                           <input type="hidden" name="anggota_kelas_id[{{$i}}]" value="{{$anggota_kelas->anggota_kelas_id}}">
-                          <input type="text" class="form-control" name="tahfidz_surah[{{$i}}]" min="0" max="100" required>
+                          <select class="form-control select2" multiple="multiple" name="tahfidz_surah[{{$i}}][]" style="width: 100%;" required>
+                              <option disabled>-- Pilih Surat --</option>
+                              @foreach ($surat as $s)
+                                  <option value="{{ $s->nama_surat }}">{{ $s->nama_surat }}</option>
+                              @endforeach
+                          </select>
+
                         </td>
                         <td>
                           <select class="form-control select2" multiple="multiple" name="tahfidz_kekurangan[{{$i}}][]" style="width: 100%;" required>

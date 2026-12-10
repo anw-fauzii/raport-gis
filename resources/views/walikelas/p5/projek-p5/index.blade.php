@@ -43,7 +43,7 @@
               @forelse($p5 as $data)
               <div class="card">
                 <div class="card-body">
-                <strong>Projek Profil {{$data->no}} | {{$data->judul}}</strong> <br>
+                <strong>Projek Profil {{$data->no}} | {!!$data->judul!!}</strong> <br>
                 <div class="justified-text">{{$data->deskripsi}}</div> <br>
                 @foreach($data->p5_deskripsi->groupBy('dimensi') as $dimensi => $deskripsiGroup)
                     <div>

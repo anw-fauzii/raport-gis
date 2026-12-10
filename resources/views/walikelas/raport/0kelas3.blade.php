@@ -86,9 +86,9 @@
                     sangat baik dalam hal
                     @foreach($des_ki1->where('nilai',4) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -101,9 +101,9 @@
                   @endif
                     @foreach($des_ki1->where('nilai',3) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -116,21 +116,21 @@
                   @endif
                     @foreach($des_ki1->where('nilai', 2) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki1->where('nilai',1)->count() == 0)
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki1->where('nilai', 1) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -166,9 +166,9 @@
                     sangat baik dalam hal
                     @foreach($des_ki2->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -181,9 +181,9 @@
                   @endif
                     @foreach($des_ki2->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -196,21 +196,21 @@
                   @endif
                     @foreach($des_ki2->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki2->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki2->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -685,7 +685,7 @@
           <tr class="sikap">
             <td style="text-align:center;">2</td>
             <td>
-              Hafalan Do'a
+              Hafalan doa
             </td>
             <td style="text-align:center;">{{$nilai_hafalan->doa}}</td>
             <td class="description">

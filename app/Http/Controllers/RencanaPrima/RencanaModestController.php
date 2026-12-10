@@ -28,13 +28,13 @@ class RencanaModestController extends Controller
     public function index()
     {
         if(Auth::user()->hasRole('wali')){
-            $title = 'Rencana Modest';
+            $title = 'Rencana Mandiri';
             $tapel = Tapel::latest()->first();
             $guru = Guru::where('user_id', Auth::user()->id)->first();
             $kelas = Kelas::where('guru_id', $guru->id)->latest()->first();
-            $data_butir_sikap = ButirSikap::where('kategori_butir_id', 11)->get();
+            $data_butir_sikap = ButirSikap::where('kategori_butir_id', 17)->get();
             $data_rencana_penilaian = RencanaModest::join('butir_sikap','rencana_modest.butir_sikap_id','=','butir_sikap.id')
-            ->select('butir_sikap.kode','butir_sikap.butir_sikap','rencana_modest.*')->where('kategori_butir_id', 11)->where('kelas_id', $kelas->id)->get();
+            ->select('butir_sikap.kode','butir_sikap.butir_sikap','rencana_modest.*')->where('kategori_butir_id', 17)->where('kelas_id', $kelas->id)->get();
             return view('walikelas.prima.rencana-modest.index', compact('title', 'data_rencana_penilaian','data_butir_sikap','kelas'));
         }else{
             return response()->view('errors.403', [abort(403), 403]);

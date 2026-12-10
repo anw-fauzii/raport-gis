@@ -686,7 +686,7 @@ body {
           <tr class="sikap">
             <td>2</td>
             <td>
-              Hafalan Do'a
+              Hafalan doa
             </td>
             <td style="text-align:center;">{{$nilai_hafalan->doa}}</td>
             <td class="description">

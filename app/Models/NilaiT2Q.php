@@ -18,4 +18,21 @@ class NilaiT2Q extends Model
         'tahsin_kelebihan',
         'tahsin_nilai',
     ];
+
+    public function getKelebihanArrayAttribute()
+    {
+        if (!$this->tahsin_kelebihan) return [];
+        // Ubah kata " serta " menjadi koma, lalu pecah (explode) menjadi array
+        $string = str_replace(' serta ', ', ', $this->tahsin_kelebihan);
+        return array_map('trim', explode(',', $string));
+    }
+
+    // Mengubah string Kekurangan kembali jadi array
+    public function getKekuranganArrayAttribute()
+    {
+        if (!$this->tahsin_kekurangan) return [];
+        // Ubah kata " serta " menjadi koma, lalu pecah (explode) menjadi array
+        $string = str_replace(' serta ', ', ', $this->tahsin_kekurangan);
+        return array_map('trim', explode(',', $string));
+    }
 }

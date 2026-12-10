@@ -50,7 +50,7 @@
       </table>
     </div>
     <div class="content">
-      <h3><strong>PENCAPAIAN KOMPETENSI PESERTA DIDIK  أَنْتِ </strong></h3>
+      <h3><strong>PENCAPAIAN KOMPETENSI PESERTA DIDIK</strong></h3>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>A. SIKAP SPIRITUAL (KI-1) DAN SIKAP SOSIAL (KI-2)</strong></td>
@@ -86,9 +86,9 @@
                     sangat baik dalam hal
                     @foreach($des_ki1->where('nilai',4) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -101,9 +101,9 @@
                   @endif
                     @foreach($des_ki1->where('nilai',3) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -116,21 +116,21 @@
                   @endif
                     @foreach($des_ki1->where('nilai', 2) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki1->where('nilai',1)->count() == 0)
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                            {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki1->where('nilai', 1) as $ki1)
                         @if(!$loop->last)
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}},
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki1->rencana_nilai_k1->butir_sikap->butir_sikap}}.
+                          {!!$ki1->rencana_nilai_k1->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -166,9 +166,9 @@
                     sangat baik dalam hal
                     @foreach($des_ki2->where('nilai',4) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -181,9 +181,9 @@
                   @endif
                     @foreach($des_ki2->where('nilai',3) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -196,21 +196,21 @@
                   @endif
                     @foreach($des_ki2->where('nilai', 2) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
                           @if($des_ki2->where('nilai',1)->count() == 0)
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                           @else
-                            {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                            {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                           @endif
                         @endif
                     @endforeach
 
                     @foreach($des_ki2->where('nilai', 1) as $ki2)
                         @if(!$loop->last)
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}},
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!},
                         @else
-                          {{$ki2->rencana_nilai_k2->butir_sikap->butir_sikap}}.
+                          {!!$ki2->rencana_nilai_k2->butir_sikap->butir_sikap!!}.
                         @endif
                     @endforeach
                 @endif
@@ -221,7 +221,7 @@
             <td style="text-align:center;"> - </td>
           @endif
         </tr>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>B. PENGETAHUAN KI-3</strong></td>
@@ -317,7 +317,7 @@
           </tr>
           @endforelse
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>C. KETERAMPILAN KI-4</strong></td>
@@ -407,7 +407,7 @@
           </tr>
           @endforelse
         </tbody>
-      </table>
+      </table><div class="page-break"></div>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>D. KOKURIKULER</strong></td>
@@ -497,7 +497,7 @@
           </tr>
           @endforelse
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>E. MUATAN LOKAL KHAS PRIMA INSANI</strong></td>
@@ -587,9 +587,8 @@
             </tr>
           @endforelse
         </tbody>
-      </table>
-      <div class="page-break"></div>
-      <table cellspacing="0">
+      </table><br/>
+      <table cellspacing="0"><br>
         <tr>
           <td colspan="4" style="height: 30px;"><strong>F. MUATAN LOKAL PAI KHAS PRIMA INSANI</strong></td>
         </tr>
@@ -597,7 +596,7 @@
           <td colspan="4"><strong>KKM : 75</strong></td>
         </tr>
         <tr>
-          <td colspan="4" style="height: 30px;"><strong>1. PELAJARAN SHOLAT</strong></td>
+          <td colspan="4" style="height: 30px;"><strong>1. PELAJARAN SHALAT</strong></td>
         </tr>
         <thead>
           <tr class="heading">
@@ -622,7 +621,7 @@
           <tr class="sikap">
             <td>2</td>
             <td>
-              Bacaan Sholat
+              Bacaan Shalat
             </td>
             <td style="text-align:center;">{{$nilai_sholat->bacaan_sholat}}</td>
             <td class="description">
@@ -632,7 +631,7 @@
           <tr class="sikap">
             <td>3</td>
             <td>
-              Gerakan Sholat
+              Gerakan Shalat
             </td>
             <td style="text-align:center;">{{$nilai_sholat->gerakan_sholat}}</td>
             <td class="description">
@@ -658,7 +657,7 @@
           </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>2. HAFALAN</strong></td>
@@ -676,7 +675,7 @@
           <tr class="sikap">
             <td>1</td>
             <td>
-              Hafalan Hadis
+              Hafalan Hadits
             </td>
             <td style="text-align:center;">{{$nilai_hafalan->hadis}}</td>
             <td class="description">
@@ -686,7 +685,7 @@
           <tr class="sikap">
             <td>2</td>
             <td>
-              Hafalan Do'a
+              Hafalan doa
             </td>
             <td style="text-align:center;">{{$nilai_hafalan->doa}}</td>
             <td class="description">
@@ -712,7 +711,7 @@
           </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>3. TAHSIN DAN TAHFIDZ AL-QUR'AN</strong></td>
@@ -775,7 +774,7 @@
             <td>-</td>
           </tr>
         @endif
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td style="height: 30px;"><strong>G. CATATAN TAHSIN TAHFIDZ AL-QUR'AN</strong></td>
@@ -789,8 +788,7 @@
             @endif
           </td>
         </tr>
-      </table>
-      <div class="page-break"></div>
+      </table><br/>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>H. EKSTRAKURIKULER</strong></td>
@@ -853,7 +851,7 @@
           @endforeach
           </tr>
         </tbody>
-      </table>
+      </table><br>
       <table cellspacing="0">
         <tr>
           <td colspan="4" style="height: 30px;"><strong>I. BUDAYA NILAI PRIMA</strong></td>
@@ -1302,7 +1300,8 @@
             </tr>
           @endif
         </tbody>
-      </table>
+      </table><br>
+      <div class="page-break"></div>
       <table cellspacing="0">
         <tr>
           <td style="height: 30px;"><strong>J. CATATAN WALI KELAS</strong></td>
@@ -1316,8 +1315,7 @@
             @endif
           </td>
         </tr>
-      </table>
-      <div class="page-break"></div>
+      </table><br>
       <table cellspacing="0" width="100%">
         <tr>
           <td width="50%">

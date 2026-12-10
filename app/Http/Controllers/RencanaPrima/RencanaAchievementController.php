@@ -28,13 +28,13 @@ class RencanaAchievementController extends Controller
     public function index()
     {
         if(Auth::user()->hasRole('wali')){
-            $title = 'Rencana Achievement';
+            $title = 'Rencana Adaptif';
             $tapel = Tapel::latest()->first();
             $guru = Guru::where('user_id', Auth::user()->id)->first();
             $kelas = Kelas::where('guru_id', $guru->id)->latest()->first();
-            $data_butir_sikap = ButirSikap::where('kategori_butir_id', 12)->get();
+            $data_butir_sikap = ButirSikap::where('kategori_butir_id', 18)->get();
             $data_rencana_penilaian = RencanaAchievement::join('butir_sikap','rencana_achievement.butir_sikap_id','=','butir_sikap.id')
-            ->select('butir_sikap.kode','butir_sikap.butir_sikap','rencana_achievement.*')->where('kategori_butir_id', 12)->where('kelas_id', $kelas->id)->get();
+            ->select('butir_sikap.kode','butir_sikap.butir_sikap','rencana_achievement.*')->where('kategori_butir_id', 18)->where('kelas_id', $kelas->id)->get();
             return view('walikelas.prima.rencana-achievement.index', compact('title', 'data_rencana_penilaian','data_butir_sikap','kelas'));
         }else{
             return response()->view('errors.403', [abort(403), 403]);

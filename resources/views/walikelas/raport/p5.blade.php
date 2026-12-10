@@ -23,14 +23,15 @@
                     <td colspan="4" style="text-align:center"><h3>RAPOR PROJEK PENGUATAN PROFIL PELAJAR PANCASILA</h3></td> 
                 </tr>
                 <tr>
-                <td style="width: 23%;">Nama Sekolah</td>
-                <td style="width: 50%;">: {{$sekolah->nama_sekolah}}</td>
+                <td style="width: 23%;">Nama Peserta Didik</td>
+                <td style="width: 50%;">: {{$anggota_kelas->siswa->nama_lengkap}} </td>
                 <td style="width: 20%;">Kelas</td>
                 <td style="width: 13%;">: {{$anggota_kelas->kelas->romawi}}</td> 
                 </tr>
                 <tr style="line-height: 20px;">
-                <td style="width: 23%;">Alamat</td>
-                <td style="width: 50%;">: Jl. Ciledug No 283</td>
+                <td style="width: 23%;">Nomor Induk/NISN</td>
+                <td style="width: 50%;">: {{$anggota_kelas->siswa->nis}}/{{$anggota_kelas->siswa->nisn}} </td>
+                
                 <td style="width: 20%;">Fase</td>
                 <td style="width: 13%;">:
                     @if($anggota_kelas->kelas->tingkatan_kelas == 1 || $anggota_kelas->kelas->tingkatan_kelas == 2)
@@ -43,14 +44,14 @@
                 </td>
                 </tr>
                 <tr style="line-height: 20px;">
-                <td style="width: 23%;">Nama Peserta Didik</td>
-                <td style="width: 50%;">: {{$anggota_kelas->siswa->nama_lengkap}} </td>
-                <td style="width: 20%;">Tahun Pelajaran</td>
+                <td style="width: 23%;">Nama Sekolah</td>
+                <td style="width: 50%;">: {{$sekolah->nama_sekolah}}</td>
+                <td style="width: 20%;">Tahun Ajaran</td>
                 <td style="width: 13%;">: {{$anggota_kelas->kelas->tapel->tahun_pelajaran}}</td>
                 </tr>
                 <tr style="line-height: 20px;">
-                <td style="width: 23%;">Nomor Induk/NISN</td>
-                <td colspan="4" style="width: 50%;">: {{$anggota_kelas->siswa->nis}}/{{$anggota_kelas->siswa->nisn}} </td>
+                <td style="width: 23%;">Alamat</td>
+                <td colspan="4" style="width: 50%;">: Jl. Ciledug No 283</td>
                 </tr>
             </table>
         </div>
@@ -58,7 +59,7 @@
             <table cellspacing="0">
                 @foreach($p5 as $data)
                 <tr>
-                    <td style="height: 30px;"><strong>Projek Profil {{$data->no}} | {{$data->judul}}</strong></td>
+                    <td style="height: 30px;"><strong>Projek Profil {{$data->no}} | {!!$data->judul!!}</strong></td>
                 </tr>
                 <tr class="sikap">
                     <td class="satu">
@@ -70,10 +71,13 @@
                 </tr>
                 @endforeach
             </table>
-            <div class="page-break"></div><br>
+            <br>
             @foreach($p5 as $data)
-                <h3>{{$data->no}}. {{$data->judul}}</h3>
                 <table cellspacing="0">
+                    <tr>
+                    <td style="height: 30px;" colspan="6"><strong>{{$data->no}}. {!!$data->judul!!}</strong></td>
+                    </tr>
+                    <thead>
                     <tr class="heading">
                         <td style="width: 72%;" colspan="2">Capaian</td>
                         <td style="width: 7%;">MB</td>
@@ -81,6 +85,7 @@
                         <td style="width: 7%;">BSH</td>
                         <td style="width: 7%;">SAB</td>
                     </tr>
+                    </thead>
                     @foreach($data->p5_deskripsi->groupBy('dimensi') as $dimensi => $deskripsiGroup)
                         <tr class="sikap" style="background:rgb(240, 238, 255);">
                             <td colspan="6"><strong>{{ $dimensi }}</strong></td>
@@ -101,24 +106,25 @@
                         @endforeach   
                     @endforeach
                 </table><br>
-                <table cellspacing="0" >
-                    <tr>
-                        <td style="height: 30px;"><strong>Catatan proses:</strong></td>
-                    </tr>
-                    <tr class="sikap">
-                    @foreach($catatan as $catatanItem)
-                        @if($catatanItem->p5_id == $data->id)
-                        <td class="satu">
-                        {{$catatanItem->catatan}}
-                        </td>
-                        @endif
-                    @endforeach
-                    </tr>
-                </table>
+                <div style="page-break-inside: avoid;">
+    <table cellspacing="0">
+        <tr>
+            <td style="height: 30px;"><strong>Catatan proses:</strong></td>
+        </tr>
+        @foreach($catatan as $catatanItem)
+            @if($catatanItem->p5_id == $data->id)
+                <tr class="sikap">
+                    <td class="satu">{{ $catatanItem->catatan }}</td>
+                </tr>
+            @endif
+        @endforeach
+    </table>
+</div>
                 @if(!$loop->last)
-                <div class="page-break"></div><br>
+<br>
                 @endif
             @endforeach
+            <div class="page-break"></div>
             <table cellspacing="0" width="100%">
                 <tr>
                     <td width="50%">
@@ -134,7 +140,7 @@
                             <tr class="sikap">
                                 <td width="5%">SB</td>
                                 <td class="text-center" width="2%">:</td>
-                                <td width="30%">Sudah Berkembang</td>
+                                <td width="30%">Sedang Berkembang</td>
                             </tr>
                             <tr class="sikap">
                                 <td width="5%">BSH</td>
@@ -144,7 +150,7 @@
                             <tr class="sikap">
                                 <td width="5%">SAB</td>
                                 <td class="text-center" width="2%">:</td>
-                                <td width="30%">Sangat Berkebang</td>
+                                <td width="30%">Sangat Berkembang</td>
                             </tr>
                         </table>
                     </td>

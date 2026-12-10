@@ -9,6 +9,7 @@ use App\Models\Kelas;
 use Carbon\Carbon;
 use App\Models\AnggotaT2Q;
 use App\Models\Komentar;
+use App\Models\Surat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -59,14 +60,20 @@ class NilaiT2QController extends Controller
     {
         if(Auth::user()->hasRole('t2q')){
             for ($cound_siswa = 1; $cound_siswa <= $request->jumlah; $cound_siswa++) {
+                
+                // Tambahkan ?? [] untuk mencegah error jika datanya kosong
+                $surah = collect($request->tahfidz_surah[$cound_siswa] ?? [])->implode(', ');
+                $kelebihan = collect($request->tahfidz_kelebihan[$cound_siswa] ?? [])->join(', ', ' dan ');
+                $kekurangan = collect($request->tahfidz_kekurangan[$cound_siswa] ?? [])->join(', ', ' dan ');
+
                 $data_nilai = array(
-                    'anggota_kelas_id'  => $request->anggota_kelas_id[$cound_siswa],
-                    'tahfidz_surah'  => $request->tahfidz_surah[$cound_siswa],
-                    'tahfidz_kelebihan'  => implode(", ",$request->tahfidz_kelebihan[$cound_siswa]),
-                    'tahfidz_kekurangan'  => implode(", ",$request->tahfidz_kekurangan[$cound_siswa]),
-                    'tahfidz_nilai'  => $request->tahfidz_nilai[$cound_siswa],
-                    'created_at'  => Carbon::now(),
-                    'updated_at'  => Carbon::now(),
+                    'anggota_kelas_id'    => $request->anggota_kelas_id[$cound_siswa],
+                    'tahfidz_surah'       => $surah,
+                    'tahfidz_kelebihan'   => $kelebihan,
+                    'tahfidz_kekurangan'  => $kekurangan,
+                    'tahfidz_nilai'       => $request->tahfidz_nilai[$cound_siswa],
+                    'created_at'          => Carbon::now(),
+                    'updated_at'          => Carbon::now(),
                 );
                 NilaiTahfidz::insert($data_nilai);  
             }
@@ -74,7 +81,6 @@ class NilaiT2QController extends Controller
         }else{
             return response()->view('errors.403', [abort(403), 403]);
         }
-
     }
 
     /**
@@ -104,17 +110,18 @@ class NilaiT2QController extends Controller
             ->where('guru_id', $guru->id)->where('anggota_t2q.tingkat',$id)->where('tapel_id', $tapel->id)->get();
             $count_kd_nilai = count($cek_nilai);
             $komentar = Komentar::where('jenis', 1)->get();
+            $surat = Surat::all();
 
             if ($count_kd_nilai == 0) {
                 $title = 'Input Nilai t2q';
-                return view('t2q.penilaian-t2q.create', compact('title', 'komentar', 'data_anggota_kelas'));
+                return view('t2q.penilaian-t2q.create', compact('title', 'komentar', 'data_anggota_kelas','surat'));
             } else {
                 foreach ($data_anggota_kelas as $anggota_kelas) {
                     $data_nilai = NilaiTahfidz::where('anggota_kelas_id', $anggota_kelas->anggota_kelas_id)->get();
                     $anggota_kelas->data_nilai = $data_nilai;
                 }
                 $title = 'Edit Nilai Pengetahuan';
-                return view('t2q.penilaian-t2q.edit', compact('title','komentar', 'data_anggota_kelas'));
+                return view('t2q.penilaian-t2q.edit', compact('title','komentar', 'data_anggota_kelas','surat'));
             }
         }else{
             return response()->view('errors.403', [abort(403), 403]);
@@ -133,12 +140,17 @@ class NilaiT2QController extends Controller
         if(Auth::user()->hasRole('t2q')){
             for ($cound_siswa = 1; $cound_siswa <= $request->jumlah; $cound_siswa++) {
                 $nilai = NilaiTahfidz::where('anggota_kelas_id', $request->anggota_kelas_id[$cound_siswa])->first();
+                
+                $surah = collect($request->tahfidz_surah[$cound_siswa] ?? [])->implode(', ');
+                $kelebihan = collect($request->tahfidz_kelebihan[$cound_siswa] ?? [])->join(', ', ' dan ');
+                $kekurangan = collect($request->tahfidz_kekurangan[$cound_siswa] ?? [])->join(', ', ' dan ');
+
                 $data_nilai = array(
-                    'tahfidz_surah'  => $request->tahfidz_surah[$cound_siswa],
-                    'tahfidz_kelebihan'  => implode(", ",$request->tahfidz_kelebihan[$cound_siswa]),
-                    'tahfidz_kekurangan'  => implode(", ",$request->tahfidz_kekurangan[$cound_siswa]),
-                    'tahfidz_nilai'  => $request->tahfidz_nilai[$cound_siswa],
-                    'updated_at'  => Carbon::now(),
+                    'tahfidz_surah'       => $surah,
+                    'tahfidz_kelebihan'   => $kelebihan,
+                    'tahfidz_kekurangan'  => $kekurangan,
+                    'tahfidz_nilai'       => $request->tahfidz_nilai[$cound_siswa],
+                    'updated_at'          => Carbon::now(),
                 );
                 $nilai->update($data_nilai);  
             }
